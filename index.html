@@ -41,24 +41,25 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .loc option{background:#fff;color:#111}
 .ky{color:#C3CDDA;font-size:14px;margin:10px 0 14px}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.kpi div{display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;padding:12px 14px;color:var(--ink);background:#fff}
+.kpi div{display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;padding:12px;color:var(--ink);background:#fff}
 .kpi span{display:block;font-size:14px;line-height:1.3}
-.kpi b{display:block;font-size:clamp(16px,4.6vw,24px);line-height:1.3;margin-top:4px;letter-spacing:-.02em}
-.kpi small{font-size:13px;font-weight:500}
+.kpi div,.doi div,.ngu{container-type:inline-size}
+.vua{display:block;white-space:nowrap;letter-spacing:-.02em;line-height:1.3;font-size:clamp(11px,calc(100cqi / (var(--n) * .6)),var(--to,16px))}
+.kpi .vua{--to:21px;margin-top:4px}
 .k-thu{background:var(--xanh-n)!important}.k-thu b{color:#116331}
 .k-chi{background:var(--cam-n)!important}.k-chi b{color:#8F3D07}
 .k-rong{background:var(--lam-n)!important}.k-rong b{color:#1B4B82}.k-rong.am b{color:#A82C24}
 .k-no{background:var(--do-n)!important}.k-no b{color:#A82C24}
 main section{padding-top:22px}
 #t-tong-quan{padding-top:0}
-.luoi{display:grid;gap:18px;padding-top:22px}
+.luoi{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:22px}
 .the{background:var(--card);border-radius:16px;padding:18px 16px;border:1px solid var(--line)}
 .dau{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.dau .nho{margin-right:-12px}
 #kn-tuchoi:empty{display:none}
 .mo{color:var(--mute);font-size:14px}
 .quy{padding:12px 0;border-top:1px solid var(--line)}
 .quy:first-child{border-top:0;padding-top:0}.quy:last-child{padding-bottom:0}
-.hang{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hang{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.hang .so{margin-left:auto}
 .ten{display:flex;align-items:center;gap:8px;font-weight:600;overflow-wrap:anywhere}
 .ten i{width:12px;height:12px;border-radius:4px;flex:none}
 .so{white-space:nowrap;font-weight:600}
@@ -70,7 +71,7 @@ main section{padding-top:22px}
 .moc b{display:block;font-size:30px;line-height:1.15;font-weight:700;margin:2px 0}
 .moc+.moc{border-top:1px solid var(--line);padding-top:14px}
 .doi{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border-radius:12px;padding:12px}
-.doi b{display:block;white-space:nowrap}
+
 label,legend{display:block;font-size:14px;font-weight:500;padding:0;margin-bottom:6px}
 fieldset{border:0;margin:0;padding:0}
 .o{width:100%;height:48px;border:1px solid #C9C6BE;border-radius:10px;background:#fff;padding:0 12px;font-size:16px}
@@ -128,17 +129,50 @@ dialog h2{margin-bottom:14px}
 .mau label{position:relative;width:44px;height:44px;margin:0}
 .mau input{appearance:none;width:44px;height:44px;margin:0;border-radius:12px;background:var(--m);border:4px solid #fff;cursor:pointer}
 .mau input:checked{box-shadow:0 0 0 3px var(--navy)}
+body.khoa>header,body.khoa>main,body.khoa>nav{display:none}
+body:not(.khoa)>#khoa{display:none}
+#tq-pb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+#tq-pb .ngu{flex:1 1 180px}#tq-pb .vua,#pb-con .vua{--to:26px}
+.nguon{display:grid;gap:12px}
+.cot12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:10px}
+.cot12 button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:8px;background:none;padding:6px 0;color:var(--mute);font-size:13px}
+.cot12 button[aria-pressed=true]{background:#ECEAE4;color:var(--ink);font-weight:700}
+.cot12 span{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;width:min(22px,76%);height:96px;border-bottom:1px solid #C9C6BE}
+.cot12 i{display:block;min-height:2px}.cot12 i:first-child{border-radius:4px 4px 0 0}
+.m-luong,.thanh i.m-luong{background:#2563A8}.m-khac,.thanh i.m-khac{background:#E08A2E}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(128px,42%);gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pb label{margin:0;font-size:16px}.pb .o{text-align:right;font-weight:600}
+.chon{display:flex;gap:10px;align-items:flex-start;margin:0}.chon input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--navy)}
+#khoa{min-height:100vh;min-height:100dvh;background:var(--navy);display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+body.khoa{padding-bottom:0;background:var(--navy)}
+#khoa form{width:min(400px,100%);background:#fff;border-radius:20px;padding:26px 20px}
+#khoa h1{font-size:25px}
+#khoa .nuts{justify-content:center}
+.an{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dau-phai{display:flex;align-items:center;gap:6px}
+#nut-khoa{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:#D5DDE8}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px);transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
+@media(max-width:345px){.the{padding:16px 12px}.hai{grid-template-columns:minmax(0,1fr)!important}.seg span{font-size:14px}nav a{font-size:12px}nav svg{width:44px;padding:3px 10px}}
 @media(min-width:760px){
-.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi b{font-size:clamp(15px,2vw,21px)}
+.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}
 .luoi.cot{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
 #t-ghi-chep .luoi{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
 .the{padding:22px}.timkiem{grid-template-columns:1fr 1fr}.timkiem>:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:no-preference){.thanh i{transition:width .3s}}
 </style>
 </head>
-<body>
-<header><div class="wrap"><h1 id="tieude">Tổng quan</h1><button id="trangthai" type="button"><span></span><i></i></button></div></header>
+<body class="khoa">
+<div id="khoa"><form class="form" id="f-khoa" novalidate>
+  <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1E293B"/><path fill="#FDBA74" d="M6.2 13H9v4.5H6.2z"/><path fill="#7DB7F0" d="M10.6 10h2.8v7.5h-2.8z"/><path fill="#4ADE80" d="M15 6.5h2.8v11H15z"/></svg>
+  <div><h1>Tài chính cá nhân</h1><p class="mo" id="k-mota" style="margin-top:6px"></p></div>
+  <div id="k-o-url"><label for="k-url">URL Google Apps Script Web App</label><input class="o" id="k-url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"></div>
+  <input class="an" type="text" autocomplete="username" value="FlowRecord" tabindex="-1" aria-hidden="true" readonly>
+  <div><label for="k-ma">Mã đăng nhập (SYNC_KEY)</label><input class="o" id="k-ma" type="password" autocomplete="current-password"></div>
+  <p class="loi" id="k-loi" role="alert" hidden></p>
+  <button class="nut chinh" id="k-nut">Đăng nhập</button>
+  <div class="nuts"><button class="nho" type="button" id="k-tam">Dùng tạm, chưa kết nối</button><button class="nho" type="button" id="k-quen">Quên mã</button></div>
+</form></div>
+<header><div class="wrap"><h1 id="tieude">Tổng quan</h1><div class="dau-phai"><button id="trangthai" type="button"><span></span><i></i></button><button id="nut-khoa" type="button" aria-label="Khóa app" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></header>
 
 <main>
 <section id="t-tong-quan">
@@ -152,7 +186,10 @@ dialog h2{margin-bottom:14px}
     <p class="ky" id="ky"></p>
     <div class="kpi" id="kpi"></div>
   </div></div>
-  <div class="wrap"><div class="luoi cot">
+  <div class="wrap"><div class="the" id="tq-pb"></div><div class="luoi cot" style="padding-top:18px">
+    <div class="the"><div class="dau"><h2>Cân đối tháng này</h2></div><div id="tq-thieu"></div>
+      <div id="ng-o" style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px"><label for="ng-them">Nếu mỗi tháng kiếm thêm</label><input class="o" id="ng-them" data-tien inputmode="numeric" autocomplete="off" value="1,000,000"><p class="mo" id="ng-kq" style="margin-top:8px" aria-live="polite"></p></div></div>
+    <div class="the"><div class="dau"><h2 id="tq-thu-ten"></h2></div><div id="tq-thu"></div></div>
     <div class="the"><div class="dau"><h2>Thực tế so với hạn mức</h2></div><div id="tq-quy"></div></div>
     <div class="the"><div class="dau"><h2>Dự báo tương lai</h2></div><div id="tq-bao" class="bao"></div></div>
   </div></div>
@@ -173,7 +210,7 @@ dialog h2{margin-bottom:14px}
       <div><label for="gd-tc">Tính chất</label><select class="o" id="gd-tc"></select></div>
     </div>
     <p class="mo" id="gd-giaithich"></p>
-    <fieldset><legend id="gd-nhan">Quỹ / Hạng mục</legend><div class="chips" id="gd-quy"></div></fieldset>
+    <fieldset><legend id="gd-nhan">Quỹ / Hạng mục</legend><div class="chips" id="gd-quy"></div><p class="mo" id="gd-sodu" style="margin-top:8px" aria-live="polite"></p></fieldset>
     <div><label for="gd-ghichu">Ghi chú</label><input class="o" id="gd-ghichu" maxlength="300" autocomplete="off"></div>
     <p class="loi" id="gd-loi" role="alert" hidden></p>
     <div class="nuts"><button class="nut" type="button" id="gd-huy" hidden>Hủy sửa</button><button class="nut chinh" id="gd-luu">Lưu giao dịch</button></div>
@@ -183,6 +220,7 @@ dialog h2{margin-bottom:14px}
     <div class="timkiem">
       <input class="o" type="search" id="ls-tim" placeholder="Tìm ghi chú, quỹ, số tiền" aria-label="Tìm kiếm">
       <select class="o" id="ls-thang" aria-label="Lọc theo tháng"></select>
+      <select class="o" id="ls-loai" aria-label="Lọc theo loại"><option value="">Tất cả loại</option><option value="Thu">Thu nhập</option><option value="Chi">Chi</option><option value="pb">Phân bổ thu nhập</option><option value="gom">Gom tích lũy</option></select>
       <select class="o" id="ls-quy" aria-label="Lọc theo quỹ"></select>
     </div>
     <p class="mo" id="ls-tong" style="margin-bottom:10px"></p>
@@ -193,7 +231,7 @@ dialog h2{margin-bottom:14px}
 <section id="t-muc-tieu" hidden><div class="wrap"><div class="luoi cot" style="padding-top:0">
   <div class="luoi" style="padding-top:0">
     <div class="the"><div class="dau"><h2>Khoản nợ</h2><button class="nho" type="button" data-act="debt">Thêm khoản nợ</button></div><div id="mt-no"></div></div>
-    <div class="the"><div class="dau"><h2>Quỹ ứng sẵn và tích lũy</h2><button class="nho" type="button" data-act="fund">Thêm quỹ</button></div><div id="mt-quy"></div></div>
+    <div class="the"><div class="dau"><h2>Số dư các quỹ</h2><button class="nho" type="button" data-act="fund">Thêm quỹ</button></div><div id="mt-quy"></div></div>
   </div>
   <div class="luoi" style="padding-top:0">
     <form class="the form" id="f-mt"><h2>Mục tiêu tích lũy</h2>
@@ -217,10 +255,22 @@ dialog h2{margin-bottom:14px}
       <p class="mo" id="kn-tt" aria-live="polite"></p>
       <div id="kn-tuchoi"></div>
       <button class="nut chinh" id="kn-nut">Đồng bộ ngay</button>
-      <p class="mo">URL và mã chỉ lưu trên thiết bị này. Sau lần đầu, app tự đồng bộ khi mở và sau mỗi thay đổi.</p></form>
+      <p class="mo">Mỗi thiết bị chỉ cần nhập URL một lần. App tự đồng bộ khi đăng nhập và sau mỗi thay đổi.</p></form>
+    <div class="the form" id="the-khoa" hidden><h2>Đăng nhập và bảo vệ</h2>
+      <div><label for="cd-khoa">Tự khóa khi không dùng</label><select class="o" id="cd-khoa"><option value="1">Sau 1 phút</option><option value="5">Sau 5 phút</option><option value="15">Sau 15 phút</option><option value="30">Sau 30 phút</option></select></div>
+      <p class="mo">Dữ liệu trên thiết bị này được mã hóa bằng mã đăng nhập. App không lưu mã.</p>
+      <div><label for="cd-lk">Liên kết mở trên thiết bị khác</label><input class="o" id="cd-lk" readonly></div>
+      <p class="mo">Liên kết đã có sẵn URL, không chứa mã đăng nhập. Mở trên điện thoại rồi chỉ cần nhập mã.</p>
+      <div class="nuts"><button class="nut chinh" type="button" id="nut-lk">Sao chép liên kết</button><button class="nut" type="button" id="nut-xuat">Đăng xuất</button></div></div>
     <div class="the"><div class="dau"><h2>Quỹ và hạng mục</h2><button class="nho" type="button" data-act="fund">Thêm quỹ</button></div><div id="cd-quy"></div></div>
   </div>
   <div class="luoi" style="padding-top:0">
+    <form class="the form" id="f-thu"><h2>Thu nhập</h2>
+      <div><label for="th-luong">Lương dự kiến mỗi tháng</label><input class="o" id="th-luong" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <div><label for="th-khac">Thu nhập khác dự kiến mỗi tháng</label><input class="o" id="th-khac" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <div><label for="th-nguon">Các nguồn thu nhập khác</label><input class="o" id="th-nguon" maxlength="200" autocomplete="off"></div>
+      <p class="mo">Cách nhau bằng dấu phẩy. Mỗi nguồn là một nút chọn nhanh khi ghi khoản thu.</p>
+      <button class="nut chinh">Lưu thu nhập</button></form>
     <form class="the form" id="f-cd"><h2>Cấu hình chung</h2>
       <div class="hai"><div><label for="cd-tt">Đơn vị tiền tệ</label><input class="o" id="cd-tt" maxlength="8" autocomplete="off"></div>
       <div><label for="cd-ck">Ngày đầu chu kỳ</label><select class="o" id="cd-ck"></select></div></div>
@@ -243,6 +293,7 @@ dialog h2{margin-bottom:14px}
   <div><label for="q-ten">Tên quỹ</label><input class="o" id="q-ten" maxlength="60" autocomplete="off"></div>
   <div><label for="q-hm">Hạn mức tháng</label><input class="o" id="q-hm" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
   <div><label for="q-us">Số tiền ứng sẵn đầu kỳ</label><input class="o" id="q-us" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
+  <label class="chon" for="q-gom"><input type="checkbox" id="q-gom"><span>Đây là quỹ tích lũy (gom để trả nợ hoặc tiết kiệm). Tiền vào quỹ này được ghi là Gom tích lũy.</span></label>
   <fieldset><legend>Màu nhãn</legend><div class="mau" id="q-mau"></div></fieldset>
   <p class="loi" role="alert" hidden></p>
   <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut chinh">Lưu quỹ</button></div></form></dialog>
@@ -255,6 +306,13 @@ dialog h2{margin-bottom:14px}
   <p class="loi" role="alert" hidden></p>
   <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut chinh">Lưu khoản nợ</button></div></form></dialog>
 
+<dialog id="d-pb"><form class="form" id="f-pb" novalidate style="gap:12px"><h2 style="margin:0">Phân bổ tiền vào quỹ</h2>
+  <div class="ngu" id="pb-con" aria-live="polite"></div>
+  <p class="mo">App đã điền theo hạn mức còn thiếu của từng quỹ, phần dư vào quỹ tích lũy. Bạn sửa lại tùy ý.</p>
+  <div id="pb-ds"></div>
+  <p class="loi" role="alert" hidden></p>
+  <div class="nuts"><button class="nut" type="button" data-dong>Để sau</button><button class="nut chinh">Phân bổ</button></div></form></dialog>
+
 <dialog id="d-hoi"><h2></h2><p></p><div class="nuts" style="margin-top:18px"><button class="nut" type="button" id="hoi-khong">Hủy</button><button class="nut" type="button" id="hoi-co"></button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -264,27 +322,57 @@ dialog h2{margin-bottom:14px}
 const $ = id => document.getElementById(id);
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const GOM = 'Gom tích lũy', TRA = 'Trả nợ gốc thực tế';
-const TINH_CHAT = { 'Thu': ['Thu nhập'], 'Chi': ['Chi phí', TRA], 'Chuyển quỹ': [GOM] };
+const TINH_CHAT = { 'Thu': ['Thu nhập'], 'Chi': ['Chi phí', TRA], 'Chuyển quỹ': ['Thu nhập', GOM] };
+// Phân bổ thu nhập vào quỹ được ghi là Chuyển quỹ + Thu nhập. Không tính vào Tổng Thu (chỉ loại Thu mới tính).
+const laPB = t => t.loai === 'Chuyển quỹ' && t.tinhChat === 'Thu nhập';
+const tenTC = (loai, tc) => laPB({ loai, tinhChat: tc }) ? 'Phân bổ thu nhập' : tc;
 const GIAI_THICH = {
   'Thu nhập': 'Cộng vào Tổng Thu.',
+  'Phân bổ thu nhập': 'Đưa thu nhập đã nhận vào quỹ để chi dần. Không tính là thu hay chi.',
   'Chi phí': 'Cộng vào Tổng Chi và tính vào hạn mức của quỹ.',
   [GOM]: 'Tăng số dư quỹ chờ. Không tính là chi và không trừ dư nợ gốc.',
   [TRA]: 'Trừ thẳng vào dư nợ gốc và tính vào Tổng Chi. Tiền lấy từ quỹ chờ trước, nếu quỹ chờ còn số dư.'
 };
 const MAU = ['#2F9E6E', '#2563A8', '#D9772B', '#C94F5D', '#7A5CC0', '#1E9AA8', '#B58A1B', '#64748B'];
-const TABS = { 'tong-quan': 'Tổng quan', 'ghi-chep': 'Ghi chép', 'muc-tieu': 'Mục tiêu và nợ', 'cai-dat': 'Cài đặt và đồng bộ' };
+const TABS = { 'tong-quan': 'Tổng quan', 'ghi-chep': 'Ghi chép', 'muc-tieu': 'Mục tiêu và nợ', 'cai-dat': 'Cài đặt' };
 
 /* ---------- Lưu trữ trên thiết bị ---------- */
 const K_DATA = 'flowrecord_data', K_CFG = 'flowrecord_ketnoi';
-const doc = (k, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem(k) || '{}') }; } catch { return { ...d }; } };
-const TRONG = { transactions: [], funds: [], debts: [], settings: {}, ops: [], tuChoi: [], lastSync: 0, url: '' };
-let S = doc(K_DATA, TRONG), C = doc(K_CFG, { url: '', key: '' });
-let baoLuu = false;
+const doc = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch { return null; } };
+const trong = () => ({ transactions: [], funds: [], debts: [], settings: {}, ops: [], tuChoi: [], lastSync: 0, url: '' });
+// C.key chỉ nằm trong bộ nhớ khi app đang mở khóa, không bao giờ được ghi xuống máy.
+let S = trong(), C = { url: '', khoaSau: 5, ...doc(K_CFG) };
+let K = null; // { ma, khoa, muoi }: khóa mã hóa đang dùng; null là chưa kết nối, dữ liệu chưa mã hóa
+let baoLuu = false, hangGhi = Promise.resolve();
 const ghi = (k, v) => {
   try { localStorage.setItem(k, JSON.stringify(v)); }
   catch { if (!baoLuu) { baoLuu = true; toast('Trình duyệt không cho lưu dữ liệu trên thiết bị này. Hãy đồng bộ trước khi đóng app.'); } }
 };
-const luu = () => ghi(K_DATA, S);
+const ghiCauHinh = () => ghi(K_CFG, { url: C.url, khoaSau: C.khoaSau });
+
+/* ---------- Mã hóa: PBKDF2-SHA256 rồi AES-GCM 256 ---------- */
+const VONG = 600000;
+const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(t); };
+const tuB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function taoKhoa(ma, muoi, vong = VONG) {
+  const g = await crypto.subtle.importKey('raw', new TextEncoder().encode(ma), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: muoi, iterations: vong }, g, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function datKhoa(ma) { const muoi = crypto.getRandomValues(new Uint8Array(16)); K = { ma, muoi, vong: VONG, khoa: await taoKhoa(ma, muoi) }; }
+async function giaiMa(goi, khoa) {
+  const ro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: tuB64(goi.iv) }, khoa, tuB64(goi.ct));
+  return { ...trong(), ...JSON.parse(new TextDecoder().decode(ro)) };
+}
+// Ghi lần lượt để bản mới không bị bản cũ đè lên
+function luu() {
+  const ro = JSON.stringify(S), cho = S.ops.length, k = K;
+  if (!k) return ghi(K_DATA, S);
+  hangGhi = hangGhi.then(async () => {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k.khoa, new TextEncoder().encode(ro)));
+    ghi(K_DATA, { v: 2, muoi: b64(k.muoi), vong: k.vong, iv: b64(iv), ct: b64(ct), cho });
+  }).catch(() => toast('Không lưu được thay đổi trên thiết bị này. Hãy đồng bộ ngay.'));
+}
 
 /* ---------- Tiện ích ---------- */
 const p2 = n => String(n).padStart(2, '0');
@@ -299,7 +387,9 @@ const toIso = s => {
 };
 const nhom = n => Math.round(n || 0).toLocaleString('en-US');
 const donVi = () => S.settings.don_vi_tien_te || 'VNĐ';
-const tien = n => nhom(n) + ' ' + donVi();
+const tien = n => nhom(n) + '\u00a0' + donVi(); // dấu cách không ngắt: số và đơn vị luôn đi cùng nhau
+// Số tiền lớn: cỡ chữ tự co theo bề rộng khung chứa để luôn nằm trên một dòng
+const vua = n => { const t = tien(n); return `<b class="vua" style="--n:${t.length}">${h(t)}</b>`; };
 const soTien = s => Number(String(s).replace(/\D/g, '')) || 0;
 const soLe = s => { const t = String(s).trim().replace(',', '.'); return t === '' ? 0 : /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
 const phanTram = n => String(Math.round(n * 100) / 100);
@@ -335,24 +425,68 @@ const gds = () => S.transactions.map(t => ({ ...t, iso: toIso(t.ngay) }));
 const laTra = t => t.tinhChat === TRA;
 const laChiPhi = t => t.loai === 'Chi' && !laTra(t) && t.tinhChat !== GOM;
 const conNo = (d, ds) => Math.max(0, d.duNo - tong(ds, t => laTra(t) && t.quy === d.ten ? t.soTien : 0));
-// Số dư từng quỹ theo thứ tự thời gian. cho: tiền gom đang chờ, ung: tiền ứng sẵn còn lại, am: phần chi vượt.
-// Chi phí trừ vào tiền ứng sẵn rồi tới tiền gom của chính quỹ đó. Trả nợ gốc rút từ quỹ đang gom nhiều nhất trước.
+// Kỳ bắt đầu dùng phân bổ: kỳ của lần phân bổ đầu tiên, hoặc kỳ hiện tại nếu chưa phân bổ lần nào.
+const kyPB = ds => Math.min(kyCua(homNay()), ...ds.filter(t => t.iso && laPB(t)).map(t => kyCua(t.iso)));
+// Số dư từng quỹ theo thứ tự thời gian. pb: thu nhập đã phân bổ, ung: tiền ứng sẵn, cho: tiền gom đang chờ, am: phần chi vượt.
+// Chi phí trừ vào tiền phân bổ, rồi tiền ứng sẵn, rồi tiền gom của chính quỹ đó.
+// Trả nợ gốc rút từ quỹ đang gom nhiều nhất trước. chua: thu nhập chưa phân bổ, tính từ kỳ bắt đầu.
 function soDu(ds) {
-  const o = {}, q = t => o[t] ??= { cho: 0, ung: 0, am: 0 };
+  const o = {}, q = t => o[t] ??= { pb: 0, cho: 0, ung: 0, am: 0 }, tu = dauKy(kyPB(ds));
+  let chua = 0, daSang = false;
   S.funds.forEach(f => q(f.ten).ung = f.ungSan);
-  const thuTu = t => t.tinhChat === GOM ? 0 : 1;
-  ds.filter(t => t.iso && (laTra(t) || t.tinhChat === GOM || laChiPhi(t)))
+  // Chi trước kỳ bắt đầu là chi thẳng từ thu nhập, không để quỹ bị âm oan
+  const sang = () => { daSang = true; S.funds.forEach(f => { if (!f.ungSan) q(f.ten).am = 0; }); };
+  const thuTu = t => laPB(t) || t.tinhChat === GOM ? 0 : 1;
+  ds.filter(t => t.iso && (t.loai === 'Thu' || laPB(t) || laTra(t) || t.tinhChat === GOM || laChiPhi(t)))
     .sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : thuTu(a) - thuTu(b))
     .forEach(t => {
+      const tinh = t.iso >= tu; if (tinh && !daSang) sang();
       let n = t.soTien;
       const rut = (x, k) => { const c = Math.min(n, x[k]); x[k] -= c; n -= c; };
-      if (t.tinhChat === GOM) q(t.quy).cho += n;
-      else if (laTra(t)) Object.values(o).sort((a, b) => b.cho - a.cho).forEach(x => rut(x, 'cho'));
-      else { const x = q(t.quy); rut(x, 'ung'); rut(x, 'cho'); x.am += n; }
+      if (t.loai === 'Thu') { if (tinh) chua += n; }
+      else if (laPB(t)) { chua -= n; const x = q(t.quy); rut(x, 'am'); x.pb += n; }
+      else if (t.tinhChat === GOM) { if (tinh) chua -= n; q(t.quy).cho += n; }
+      else if (laTra(t)) { Object.values(o).sort((a, b) => b.cho - a.cho).forEach(x => rut(x, 'cho')); if (tinh) chua -= n; }
+      else if (!o[t.quy]) { if (tinh) chua -= n; } // chi không gắn quỹ: trừ thẳng vào thu nhập
+      else { const x = q(t.quy); rut(x, 'pb'); rut(x, 'ung'); rut(x, 'cho'); x.am += n; }
     });
-  return o;
+  if (!daSang) sang();
+  return { quy: o, chua };
 }
-const quyCho = ds => tong(Object.values(soDu(ds)), x => x.cho);
+const conQuy = x => x ? x.pb + x.ung + x.cho - x.am : 0;
+const quyCho = ds => tong(Object.values(soDu(ds).quy), x => x.cho);
+const denNay = () => gds().filter(t => t.iso && t.iso <= homNay());
+
+/* ---------- Nguồn thu nhập ---------- */
+const laTenLuong = t => /\bluong\b/.test(khongDau(t));
+const laLuong = t => laTenLuong(t.quy);
+// Hạng mục thu nhập nằm trong danh mục quỹ của bản cũ: không phải quỹ để chi
+const laMucThu = f => /\b(luong|thu nhap)\b/.test(khongDau(f.ten)) && S.transactions.every(t => t.quy !== f.ten || t.loai === 'Thu');
+const quyChi = () => S.funds.filter(f => !laMucThu(f));
+const nguonKhac = () => (S.settings.nguon_thu_khac ?? 'Dự án, Tư vấn, Thưởng, Khác').split(',').map(x => x.trim()).filter((x, i, a) => x && !laTenLuong(x) && a.indexOf(x) === i);
+const keHoach = luong => Number(S.settings[luong ? 'ke_hoach_luong' : 'ke_hoach_thu_khac'] ?? (luong ? S.funds.find(f => laMucThu(f) && laTenLuong(f.ten))?.hanMuc : 0)) || 0;
+// Quỹ tích lũy: theo lựa chọn của bạn, nếu chưa chọn thì đoán theo lịch sử gom và chi
+const laQuyGom = f => {
+  const c = S.settings['loai_quy_' + f.id]; if (c) return c === 'tich_luy';
+  const g = S.transactions.filter(t => t.quy === f.ten);
+  return tong(g, t => t.tinhChat === GOM ? t.soTien : 0) > tong(g, t => laChiPhi(t) ? t.soTien : 0);
+};
+// Số tiền mỗi quỹ còn cần trong kỳ này: cho đủ hạn mức, và bù phần đã chi vượt nếu có.
+// Quỹ còn tiền ứng sẵn thì không cần thu nhập. Quỹ chi xếp trước, quỹ tích lũy xếp sau.
+function conCan(ds, sd) {
+  const nay = kyCua(homNay()), ky = ds.filter(t => kyCua(t.iso) === nay), q = quyChi(), gom = q.filter(laQuyGom);
+  return [...q.filter(f => !gom.includes(f)), ...gom].map(f => {
+    const da = tong(ky, t => t.quy === f.ten && (laPB(t) || t.tinhChat === GOM) ? t.soTien : 0), x = sd.quy[f.ten];
+    return { f, gom: gom.includes(f), da, can: x.ung > 0 ? 0 : Math.max(0, f.hanMuc - da, -conQuy(x)) };
+  });
+}
+// Chia số tiền có vào các quỹ theo thứ tự trên, trả về phần còn dư
+function chia(co, ds) { let con = Math.max(0, co); ds.forEach(x => { x.cho = Math.min(con, x.can); con -= x.cho; }); return con; }
+function goiY(co) {
+  const ds = denNay(), q = conCan(ds, soDu(ds)), du = chia(co, q), g = q.find(x => x.gom);
+  if (g) g.cho += du;
+  return Object.fromEntries(q.map(x => [x.f.id, x.cho]));
+}
 function tocDoGom(ds) {
   const nay = kyCua(homNay()), g = ds.filter(t => t.tinhChat === GOM);
   if (!g.length) return { tb: 0, n: 0 };
@@ -420,6 +554,8 @@ async function dongBo(tay) {
       const gui = S.ops.slice(0, 50);
       const r = await goi({ action: 'sync', ops: gui });
       if (!r.data || !Array.isArray(r.data.transactions)) throw new Error('Dữ liệu trả về không đúng. Hãy cập nhật Code.gs và triển khai phiên bản mới.');
+      if (!K || K.ma !== C.key) { await datKhoa(C.key); } // mã đã được Google Sheets xác nhận: dùng làm mã đăng nhập
+      ghiCauHinh();
       const xong = new Set(gui.map(o => o.opId));
       (r.results || []).filter(x => !x.ok).forEach(x => S.tuChoi.push({ moTa: moTa(gui.find(o => o.opId === x.opId)), loi: x.error }));
       S.ops = S.ops.filter(o => !xong.has(o.opId));
@@ -430,6 +566,7 @@ async function dongBo(tay) {
     if (tay) toast('Đã đồng bộ với Google Sheets.');
   } catch (e) { loiDB = e.message; }
   dangDB = false; ve();
+  return !loiDB;
 }
 
 /* ---------- Vẽ giao diện ---------- */
@@ -441,34 +578,101 @@ function veTongQuan() {
   const cacNam = all.filter(t => t.iso).map(t => Math.floor(kyCua(t.iso) / 12));
   const a = Math.min(nam, nayNam - 1, ...cacNam), b = Math.max(nam, nayNam + 1, ...cacNam);
   $('loc-thang').innerHTML = opt(0, 'Cả năm', caNam ? 0 : -1) + Array.from({ length: 12 }, (_, i) => opt(i + 1, 'Tháng ' + (i + 1), caNam ? 0 : locK % 12 + 1)).join('');
-  $('loc-nam').innerHTML = Array.from({ length: b - a + 1 }, (_, i) => opt(a + i, 'Năm ' + (a + i), nam)).join('');
+  $('loc-nam').innerHTML = Array.from({ length: b - a + 1 }, (_, i) => opt(a + i, a + i, nam)).join('');
   const tu = dauKy(caNam ? nam * 12 : locK), den = cuoiKy(caNam ? nam * 12 + 11 : locK), he = caNam ? 12 : 1;
   const ds = all.filter(t => t.iso && t.iso >= tu && t.iso <= den), luyKe = all.filter(t => t.iso && t.iso <= den);
   $('ky').textContent = `Từ ${vn(tu)} đến ${vn(den)}`;
   const thu = tong(ds, t => t.loai === 'Thu' ? t.soTien : 0), chi = tong(ds, t => t.loai === 'Chi' ? t.soTien : 0), rong = thu - chi;
-  const k = (c, n, v) => `<div class="${c}"><span>${n}</span><b>${nhom(v)} <small>${h(donVi())}</small></b></div>`;
+  const k = (c, n, v) => `<div class="${c}"><span>${n}</span>${vua(v)}</div>`;
   $('kpi').innerHTML = k('k-thu', 'Tổng Thu', thu) + k('k-chi', 'Tổng Chi', chi) + k('k-rong' + (rong < 0 ? ' am' : ''), 'Dòng tiền Ròng <nobr>(Thu - Chi)</nobr>', rong)
     + k('k-no', 'Tổng Dư nợ Còn lại', tong(S.debts, d => conNo(d, luyKe)));
 
   let trongQuy = 0;
-  const hang = S.funds.map(f => {
+  const sd = soDu(luyKe), dungPB = all.some(laPB);
+  const hang = quyChi().map(f => {
     const cua = ds.filter(t => t.quy === f.ten), c = tong(cua, t => laChiPhi(t) ? t.soTien : 0), g = tong(cua, t => t.tinhChat === GOM ? t.soTien : 0);
     trongQuy += c;
-    const moiGD = all.filter(t => t.quy === f.ten);
-    const laGom = tong(moiGD, t => t.tinhChat === GOM ? t.soTien : 0) > tong(moiGD, t => laChiPhi(t) ? t.soTien : 0);
-    const laThu = !c && !g && moiGD.length && moiGD.every(t => t.loai === 'Thu'); // hạng mục thu nhập: hạn mức là kế hoạch thu
-    const v = laThu ? tong(cua, t => t.soTien) : laGom ? g : c, hm = f.hanMuc * he, pt = hm ? v / hm * 100 : 0, vuot = !laGom && !laThu && hm && v > hm;
-    const chu = !hm ? 'Chưa đặt hạn mức' : laThu ? (v >= hm ? 'Đã đạt kế hoạch thu' : 'Còn thiếu ' + tien(hm - v)) : laGom ? (v >= hm ? 'Đã gom đủ định mức' : 'Cần gom thêm ' + tien(hm - v))
+    const laGom = laQuyGom(f);
+    const v = laGom ? g : c, hm = f.hanMuc * he, pt = hm ? v / hm * 100 : 0, vuot = !laGom && hm && v > hm;
+    const pbKy = tong(cua, t => laPB(t) || t.tinhChat === GOM ? t.soTien : 0);
+    const chu = !hm ? 'Chưa đặt hạn mức' : laGom ? (v >= hm ? 'Đã gom đủ định mức' : 'Cần gom thêm ' + tien(hm - v))
       : vuot ? 'Vượt trần ' + tien(v - hm) : 'Còn được chi ' + tien(hm - v);
     return `<div class="quy"><div class="hang"><span class="ten"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</span><span class="so${vuot ? ' t-do' : ''}">${hm ? Math.round(pt) + '%' : ''}</span></div>
       <div class="thanh"><i class="${vuot ? 'vuot' : ''}" style="width:${Math.min(100, pt)}%"></i></div>
-      <div class="mo">${laThu ? 'Đã thu' : laGom ? 'Đã gom' : 'Đã chi'} ${tien(v)}${hm ? ' / ' + tien(hm) : ''}</div><div class="mo ${vuot ? 't-do' : hm ? 't-xanh' : ''}">${chu}</div></div>`;
+      <div class="mo">${laGom ? 'Đã gom' : 'Đã chi'} ${tien(v)}${hm ? ' / ' + tien(hm) : ''}</div><div class="mo ${vuot ? 't-do' : hm ? 't-xanh' : ''}">${chu}</div>${dungPB || f.ungSan ? `<div class="mo">Số dư quỹ <span class="so${conQuy(sd.quy[f.ten]) < 0 ? ' t-do' : ''}">${tien(conQuy(sd.quy[f.ten]))}</span>${pbKy && thu ? `<br>Nhận ${phanTram(Math.round(pbKy / thu * 1000) / 10)}% thu nhập kỳ này` : ''}</div>` : ''}</div>`;
   }).join('');
+  veThuNhap(all, ds, nam); vePhanBo(); veCanDoi();
   const ngoai = tong(ds, t => laChiPhi(t) ? t.soTien : 0) - trongQuy;
   $('tq-quy').innerHTML = hang ? hang + (ngoai > 0 ? `<p class="mo" style="margin-top:14px">Ngoài ra có ${tien(ngoai)} chi phí chưa gắn với quỹ nào trong danh mục.</p>` : '')
     : '<div class="trong">Chưa có quỹ nào. Tạo quỹ và đặt hạn mức để theo dõi chi tiêu.<br><button class="nut" type="button" data-act="fund">Thêm quỹ đầu tiên</button></div>';
   veDuBao(all.filter(t => t.iso && t.iso <= homNay()));
 }
+
+function veThuNhap(all, ds, nam) {
+  $('tq-thu-ten').textContent = 'Thu nhập ' + (caNam ? 'năm ' + nam : 'tháng ' + tenKy(locK));
+  const thu = ds.filter(t => t.loai === 'Thu'), he = caNam ? 12 : 1, nguon = {};
+  thu.filter(t => !laLuong(t)).forEach(t => { const k = t.quy || 'Chưa rõ nguồn'; nguon[k] = (nguon[k] || 0) + t.soTien; });
+  const dong = (ten, lop, v, kh) => `<div><div class="hang"><span class="ten"><i class="${lop}"></i>${ten}</span><span class="so">${tien(v)}</span></div>${kh ? `<div class="thanh"><i class="${lop}" style="width:${Math.min(100, v / kh * 100)}%"></i></div><div class="mo">${Math.round(v / kh * 100)}% của dự kiến ${tien(kh)}</div>` : ''}</div>`;
+  const ct = Object.entries(nguon).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="hang mo"><span>${h(k)}</span><span class="so">${tien(v)}</span></div>`).join('');
+  const thang = Array.from({ length: 12 }, (_, i) => { const t = all.filter(t => t.iso && t.loai === 'Thu' && kyCua(t.iso) === nam * 12 + i), l = tong(t, x => laLuong(x) ? x.soTien : 0); return [l, tong(t, x => x.soTien) - l]; });
+  const dinh = Math.max(1, ...thang.map(([a, b]) => a + b)), cn = tong(thang, x => x[0] + x[1]);
+  $('tq-thu').innerHTML = `<div class="nguon">${dong('Lương', 'm-luong', tong(thu, t => laLuong(t) ? t.soTien : 0), keHoach(true) * he)}<div>${dong('Thu nhập khác', 'm-khac', tong(Object.values(nguon), x => x), keHoach(false) * he)}${ct}</div></div>
+    <div class="hang" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><span class="ten">Cả năm ${nam}</span><span class="so">${tien(cn)}</span></div>
+    <div class="mo">Lương ${tien(tong(thang, x => x[0]))}<br>Thu nhập khác ${tien(tong(thang, x => x[1]))}</div>
+    <div class="cot12">${thang.map(([a, b], i) => { const nhan = `Tháng ${i + 1}: lương ${tien(a)}, thu nhập khác ${tien(b)}`;
+      return `<button type="button" data-act="thang" data-id="${i}" aria-pressed="${!caNam && locK % 12 === i}" aria-label="${h(nhan)}" title="${h(nhan)}"><span>${b ? `<i class="m-khac" style="height:${b / dinh * 92}%"></i>` : ''}${a ? `<i class="m-luong" style="height:${a / dinh * 92}%"></i>` : ''}</span>${i + 1}</button>`; }).join('')}</div>`;
+}
+function veCanDoi() {
+  const ds = denNay(), sd = soDu(ds), q = conCan(ds, sd), nay = kyCua(homNay());
+  const nhan = tong(ds, t => t.loai === 'Thu' && laLuong(t) && kyCua(t.iso) === nay ? t.soTien : 0), cho = Math.max(0, keHoach(true) - nhan);
+  const can = tong(q, x => x.can), co = sd.chua + cho, thieu = can - co;
+  chia(co, q);
+  const hut = q.filter(x => x.can > x.cho), d = (t, v) => `<div class="hang mo"><span>${t}</span><span class="so">${tien(v)}</span></div>`;
+  $('tq-thieu').innerHTML = !q.some(x => x.f.hanMuc || x.can) ? '<p class="mo">Đặt hạn mức cho các quỹ để biết thu nhập có đủ hay không.</p>'
+    : `<div class="ngu"><span class="mo">${thieu > 0 ? 'Cần kiếm thêm để đủ cho các quỹ' : thieu < 0 ? 'Đủ cho các quỹ, còn dư' : 'Thu nhập vừa đủ cho các quỹ'}</span>${thieu ? `<div class="${thieu > 0 ? 't-do' : 't-xanh'}" style="--to:26px">${vua(Math.abs(thieu))}</div>` : ''}</div>
+    <div style="margin-top:8px">${d('Các quỹ còn cần', can)}${d(sd.chua < 0 ? 'Đã dùng vượt thu nhập' : 'Thu nhập chưa phân bổ', sd.chua)}${cho ? d('Lương chưa nhận', cho) : ''}</div>`
+    + (hut.length ? `<p class="luuy" style="margin-top:12px">${hut.map(x => `${h(x.f.ten)} còn thiếu ${tien(x.can - x.cho)}`).join('<br>')}</p>` : '');
+  veKiemThem(ds);
+}
+// Kiếm thêm mỗi tháng và đưa hết vào quỹ tích lũy thì hết nợ (hoặc đạt mục tiêu) sớm hơn bao lâu
+function veKiemThem(ds = denNay()) {
+  const w = quyCho(ds), { tb } = tocDoGom(ds), no = tong(S.debts, d => conNo(d, ds)), can = (no || Number(S.settings.muc_tieu_tich_luy) || 0) - w, x = soTien($('ng-them').value);
+  $('ng-o').hidden = can <= 0; if (can <= 0) return;
+  const t0 = tb ? Math.ceil(can / tb) : 0, t1 = tb + x ? Math.ceil(can / (tb + x)) : 0, viec = no ? 'hết nợ' : 'đạt mục tiêu';
+  $('ng-kq').textContent = !x ? 'Nhập số tiền để xem tác động.' : t1 > 1200 ? `Vẫn cần hơn 100 năm để ${viec}.`
+    : `Đưa hết vào quỹ tích lũy thì ${viec} khoảng tháng ${tenKy(kyCua(homNay()) + t1)}` + (t0 > t1 ? `, sớm hơn ${t0 - t1} tháng.` : '.');
+}
+function vePhanBo() {
+  const ds = denNay(), { chua } = soDu(ds), nay = kyCua(homNay()), coThu = ds.some(t => t.loai === 'Thu' && kyCua(t.iso) >= kyPB(ds));
+  $('tq-pb').innerHTML = chua > 0 ? `<div class="ngu"><span class="mo">Thu nhập chưa phân bổ</span>${vua(chua)}</div><button class="nut chinh" type="button" data-act="pb">Phân bổ vào quỹ</button>`
+    : chua < 0 ? `<div class="ngu"><span class="mo t-do">Đã phân bổ và chi vượt thu nhập</span>${vua(-chua)}</div><button class="nut" type="button" data-act="thu">Ghi thu nhập</button>`
+    : coThu ? '<div><b>Đã phân bổ hết thu nhập</b><p class="mo">Mọi khoản thu đều đã có quỹ hoặc đã chi.</p></div>'
+    : `<div><b>Tháng ${tenKy(nay)} chưa có thu nhập</b><p class="mo">Ghi khoản thu để bắt đầu phân bổ vào quỹ.</p></div><button class="nut chinh" type="button" data-act="thu">Ghi thu nhập</button>`;
+}
+let coPB = 0;
+function moPhanBo() {
+  const ds = denNay(), sd = soDu(ds); coPB = sd.chua;
+  if (!quyChi().length) return moQuy();
+  const gy = goiY(coPB);
+  $('pb-ds').innerHTML = quyChi().map(f => `<div class="pb"><div><label class="ten" for="pb-${h(f.id)}"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</label><span class="mo">Đang có ${tien(conQuy(sd.quy[f.ten]))}<br><span data-pt="${h(f.id)}"></span></span></div>
+    <input class="o" id="pb-${h(f.id)}" data-quy="${h(f.id)}" data-tien inputmode="numeric" autocomplete="off" placeholder="0" value="${gy[f.id] ? nhom(gy[f.id]) : ''}"></div>`).join('');
+  baoLoi($('f-pb').querySelector('.loi')); veConPB(); $('d-pb').showModal(); $('d-pb').scrollTop = 0;
+}
+const tongPB = () => tong([...$('pb-ds').querySelectorAll('input')], x => soTien(x.value));
+function veConPB() {
+  const c = coPB - tongPB();
+  $('pb-ds').querySelectorAll('input').forEach(x => { const n = soTien(x.value); x.closest('.pb').querySelector('[data-pt]').textContent = n && coPB > 0 ? `Nhận ${phanTram(Math.round(n / coPB * 1000) / 10)}%` : ''; });
+  $('pb-con').innerHTML = `<span class="mo${c < 0 ? ' t-do' : ''}">${c < 0 ? 'Vượt quá số tiền đang có' : 'Còn lại chưa phân bổ'}</span>${vua(Math.abs(c))}`; }
+$('ng-them').addEventListener('input', () => setTimeout(veKiemThem));
+$('pb-ds').addEventListener('input', () => setTimeout(veConPB));
+$('f-pb').onsubmit = e => {
+  e.preventDefault(); const t = tongPB();
+  if (!baoLoi(e.target.querySelector('.loi'), !t ? 'Nhập số tiền cho ít nhất một quỹ.' : t > coPB ? 'Tổng phân bổ lớn hơn số tiền đang có. Hãy giảm bớt ở một quỹ.' : '')) return;
+  [...$('pb-ds').querySelectorAll('input')].map(x => [S.funds.find(f => f.id === x.dataset.quy), soTien(x.value)]).filter(([f, n]) => f && n)
+    .map(([f, n]) => ({ id: uuid(), ngay: vn(homNay()), loai: 'Chuyển quỹ', quy: f.ten, tinhChat: laQuyGom(f) ? GOM : 'Thu nhập', soTien: n, ghiChu: 'Phân bổ thu nhập' }))
+    .forEach(d => lam('add_tx', d));
+  $('d-pb').close(); toast('Đã phân bổ vào các quỹ.');
+};
 
 function veDuBao(ds) {
   const w = quyCho(ds), { tb, n, dangChay } = tocDoGom(ds), no = tong(S.debts, d => conNo(d, ds)), goc = tong(S.debts, d => d.duNo);
@@ -483,41 +687,52 @@ function veDuBao(ds) {
   if (S.debts.length) o += moc('Dự kiến hết nợ', no - w, no ? 'Quỹ chờ đã đủ để tất toán' : 'Đã hết nợ', goc ? (goc - no) / goc * 100 : 100, `Đã trả ${tien(goc - no)} / ${tien(goc)} nợ gốc`);
   if (mt) o += moc('Dự kiến đạt mục tiêu tích lũy', mt - w, 'Đã đạt mục tiêu', w / mt * 100, `Quỹ chờ có ${tien(w)} / ${tien(mt)}`);
   $('tq-bao').innerHTML = (o || '<div class="trong">Thêm khoản nợ hoặc đặt mục tiêu tích lũy để xem thời gian dự kiến.<br><a class="nut" style="text-decoration:none" href="#muc-tieu">Đặt mục tiêu</a></div>')
-    + `<div class="doi"><div><span class="mo">Quỹ chờ hiện có</span><b>${tien(w)}</b></div><div><span class="mo">Gom trung bình/tháng</span><b>${tien(tb)}</b></div></div>`
+    + `<div class="doi"><div><span class="mo">Quỹ chờ hiện có</span>${vua(w)}</div><div><span class="mo">Gom trung bình/tháng</span>${vua(tb)}</div></div>`
     + (o && tb ? `<p class="mo">${dangChay ? 'Tạm tính theo kỳ hiện tại' : `Tính theo ${n} kỳ đã kết thúc gần nhất`}, chưa gồm lãi vay phát sinh.</p>` : '');
 }
 
+const loaiDangChon = () => document.querySelector('[name=loai]:checked').value;
 function veChonQuy(chon) {
-  const tc = $('gd-tc').value, tra = tc === TRA, ds = tra ? S.debts : S.funds;
+  const tc = $('gd-tc').value, loai = loaiDangChon(), tra = tc === TRA, thu = loai === 'Thu';
   const cu = chon ?? document.querySelector('[name=quy]:checked')?.value ?? '';
-  const ten = ds.map(x => [x.ten, tra ? '#C93F36' : mauOk(x.mau)]);
-  if (cu && chon != null && !ds.some(x => x.ten === cu)) ten.push([cu, '#94A3B8']);
-  if (!tra && tc !== GOM) ten.push(['', '']);
-  $('gd-nhan').textContent = tra ? 'Trả cho khoản nợ' : 'Quỹ / Hạng mục';
+  const ten = thu ? [['Lương', '#2563A8'], ...nguonKhac().map(x => [x, '#E08A2E'])] : tra ? S.debts.map(x => [x.ten, '#C93F36']) : quyChi().map(x => [x.ten, mauOk(x.mau)]);
+  const trongDS = ten.length;
+  if (cu && chon != null && !ten.some(x => x[0] === cu)) ten.push([cu, '#94A3B8']);
+  if (loai === 'Chi' && !tra) ten.push(['', '']);
+  $('gd-nhan').textContent = thu ? 'Nguồn thu nhập' : tra ? 'Trả cho khoản nợ' : loai === 'Chi' ? 'Chi từ quỹ' : 'Vào quỹ';
   $('gd-quy').innerHTML = ten.map(([t, m]) => `<label><input type="radio" name="quy" value="${h(t)}"${t === cu ? ' checked' : ''}><span>${m ? `<i style="background:${m}"></i>` : ''}${h(t || 'Không gắn quỹ')}</span></label>`).join('')
-    + (ds.length ? '' : `<button class="nut" type="button" data-act="${tra ? 'debt' : 'fund'}">${tra ? 'Thêm khoản nợ' : 'Thêm quỹ'}</button>`);
+    + (trongDS ? '' : `<button class="nut" type="button" data-act="${tra ? 'debt' : 'fund'}">${tra ? 'Thêm khoản nợ' : 'Thêm quỹ'}</button>`);
+  veSoDuChon();
+}
+function veSoDuChon() {
+  const ten = document.querySelector('[name=quy]:checked')?.value, f = quyChi().find(x => x.ten === ten); let t = '';
+  if (loaiDangChon() === 'Chi' && $('gd-tc').value !== TRA && f) {
+    const ds = denNay(), ky = ds.filter(x => kyCua(x.iso) === kyCua(homNay()) && x.quy === ten && laChiPhi(x));
+    t = [(ds.some(laPB) || f.ungSan) && `Số dư quỹ ${tien(conQuy(soDu(ds).quy[ten]))}`, f.hanMuc && `đã chi kỳ này ${tien(tong(ky, x => x.soTien))} / ${tien(f.hanMuc)}`].filter(Boolean).join(', ');
+  }
+  $('gd-sodu').textContent = t && t[0].toUpperCase() + t.slice(1) + '.'; $('gd-sodu').hidden = !t;
 }
 function veTinhChat(tc, quy) {
   const loai = document.querySelector('[name=loai]:checked').value, ds = TINH_CHAT[loai];
-  $('gd-tc').innerHTML = ds.map(x => opt(x, x, tc)).join('');
-  $('gd-giaithich').textContent = GIAI_THICH[$('gd-tc').value];
+  $('gd-tc').innerHTML = ds.map(x => opt(x, tenTC(loai, x), tc)).join('');
+  $('gd-giaithich').textContent = GIAI_THICH[tenTC(loaiDangChon(), $('gd-tc').value)];
   veChonQuy(quy);
 }
 
 function veLichSu() {
   const all = gds(), q = khongDau($('ls-tim').value.trim()), qs = q.replace(/[^\d]/g, '');
   const ky = [...new Set(all.filter(t => t.iso).map(t => kyCua(t.iso)))].sort((a, b) => b - a), ten = [...new Set([...S.funds.map(f => f.ten), ...S.debts.map(d => d.ten), ...all.map(t => t.quy)])].filter(Boolean);
-  const cT = $('ls-thang').value, cQ = $('ls-quy').value;
+  const cT = $('ls-thang').value, cQ = $('ls-quy').value, fL = $('ls-loai').value;
   $('ls-thang').innerHTML = opt('', 'Tất cả các tháng', cT) + ky.map(k => opt(k, 'Tháng ' + tenKy(k), cT)).join('');
   $('ls-quy').innerHTML = opt('', 'Tất cả quỹ', cQ) + ten.map(t => opt(t, t, cQ)).join('');
   const fT = $('ls-thang').value, fQ = $('ls-quy').value;
-  const ds = all.map((t, i) => ({ t, i })).filter(({ t }) => (!fT || t.iso && kyCua(t.iso) === +fT) && (!fQ || t.quy === fQ)
-    && (!q || khongDau([t.ghiChu, t.quy, t.tinhChat, t.loai, t.ngay].join(' ')).includes(q) || /^[\d.,\s]+$/.test(q) && qs && String(t.soTien).includes(qs)))
+  const ds = all.map((t, i) => ({ t, i })).filter(({ t }) => (!fT || t.iso && kyCua(t.iso) === +fT) && (!fQ || t.quy === fQ) && (!fL || (fL === 'pb' ? laPB(t) : fL === 'gom' ? t.tinhChat === GOM : t.loai === fL))
+    && (!q || khongDau([t.ghiChu, t.quy, tenTC(t.loai, t.tinhChat), t.loai, t.ngay].join(' ')).includes(q) || /^[\d.,\s]+$/.test(q) && qs && String(t.soTien).includes(qs)))
     .sort((a, b) => a.t.iso < b.t.iso ? 1 : a.t.iso > b.t.iso ? -1 : b.i - a.i).map(x => x.t);
   $('ls-tong').textContent = all.length ? `${ds.length} giao dịch. Thu ${tien(tong(ds, t => t.loai === 'Thu' ? t.soTien : 0))}, chi ${tien(tong(ds, t => t.loai === 'Chi' ? t.soTien : 0))}.` : '';
   $('ls').innerHTML = ds.slice(0, soDong).map(t => `<div class="gd"><span class="ten">${h(t.quy || t.tinhChat)}</span>
     <span class="so ${t.loai === 'Thu' ? 't-xanh' : t.loai === 'Chi' ? 't-cam' : ''}">${t.loai === 'Thu' ? '+' : t.loai === 'Chi' ? '-' : ''}${tien(t.soTien)}</span>
-    <span class="mo">${t.iso ? vn(t.iso) : '<span class="t-do">Ngày chưa hợp lệ</span>'}, ${h(t.tinhChat)}${t.ghiChu ? '<br>' + h(t.ghiChu) : ''}</span><span></span>
+    <span class="mo">${t.iso ? vn(t.iso) : '<span class="t-do">Ngày chưa hợp lệ</span>'}, ${h(tenTC(t.loai, t.tinhChat))}${t.ghiChu && !(laPB(t) && t.ghiChu === 'Phân bổ thu nhập') ? '<br>' + h(t.ghiChu) : ''}</span><span></span>
     <div class="nutgd"><button class="nho" type="button" data-act="tx" data-id="${h(t.id)}">Sửa</button><button class="nho d" type="button" data-act="xtx" data-id="${h(t.id)}">Xóa</button></div></div>`).join('')
     || `<div class="trong">${all.length ? 'Không có giao dịch nào khớp bộ lọc.' : 'Chưa có giao dịch nào. Khoản đầu tiên bạn lưu sẽ hiện ở đây.'}</div>`;
   if (ds.length > soDong) $('ls').insertAdjacentHTML('beforeend', `<button class="nut" style="width:100%;margin-top:12px" type="button" data-act="them">Xem thêm ${Math.min(50, ds.length - soDong)} giao dịch</button>`);
@@ -532,11 +747,11 @@ function veMucTieu() {
       return `<div class="muc"><div class="hang"><span class="ten">${h(d.ten)}</span><span class="so t-cam">${tien(c)}</span></div><div class="thanh"><i style="width:${pt}%"></i></div>
       <div class="mo">Đã trả ${tien(d.duNo - c)} / ${tien(d.duNo)} (${phanTram(pt)}%)</div><div class="mo">Lãi ${phanTram(d.laiSuat)}%/năm, phí trả trước ${phanTram(d.phiPhat)}%</div>${nutMuc('debt', d)}</div>`; }).join('')
       || '<div class="trong">Chưa có khoản nợ nào.</div>');
-  const sd = soDu(ds), gq = S.funds.filter(f => f.ungSan || ds.some(t => t.quy === f.ten && t.tinhChat === GOM));
-  $('mt-quy').innerHTML = gq.map(f => { const x = sd[f.ten], c = x.ung + x.cho - x.am, chi = tong(ds, t => t.quy === f.ten && laChiPhi(t) ? t.soTien : 0), g = tong(ds, t => t.quy === f.ten && t.tinhChat === GOM ? t.soTien : 0), co = f.ungSan + g;
+  const sd = soDu(ds).quy, dungPB = ds.some(laPB), tuPB = dauKy(kyPB(ds)), gq = quyChi().filter(f => dungPB || f.ungSan || sd[f.ten].cho);
+  $('mt-quy').innerHTML = gq.map(f => { const x = sd[f.ten], c = conQuy(x), cua = ds.filter(t => t.quy === f.ten), g = tong(cua, t => t.tinhChat === GOM ? t.soTien : 0), p = tong(cua, t => laPB(t) ? t.soTien : 0), chi = tong(cua, t => laChiPhi(t) && (f.ungSan || !dungPB || t.iso >= tuPB) ? t.soTien : 0), co = f.ungSan + g + p, tra = Math.max(0, g - x.cho - Math.max(0, chi - p - f.ungSan));
     return `<div class="muc"><div class="hang"><span class="ten"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</span><span class="so ${c < 0 ? 't-do' : ''}">${tien(c)}</span></div><div class="thanh"><i style="width:${co ? Math.min(100, Math.max(0, c / co * 100)) : 0}%"></i></div>
-    <div class="mo">${[f.ungSan && 'Ứng sẵn ' + tien(f.ungSan), g && 'Đã gom ' + tien(g), chi && 'Đã chi ' + tien(chi), co - c - chi > 0 && 'Đã dùng trả nợ gốc ' + tien(co - c - chi)].filter(Boolean).join('<br>')}</div>${nutMuc('fund', f)}</div>`; }).join('')
-    || '<div class="trong">Quỹ có số tiền ứng sẵn hoặc có khoản gom tích lũy sẽ hiện ở đây kèm số dư.</div>';
+    <div class="mo">${[f.ungSan && 'Ứng sẵn ' + tien(f.ungSan), p && 'Đã phân bổ ' + tien(p), g && 'Đã gom ' + tien(g), chi && 'Đã chi ' + tien(chi), tra && 'Đã dùng trả nợ gốc ' + tien(tra)].filter(Boolean).join('<br>')}</div>${nutMuc('fund', f)}</div>`; }).join('')
+    || '<div class="trong">Số dư hiện ở đây sau khi bạn phân bổ thu nhập, ứng sẵn hoặc gom tiền vào quỹ.</div>';
   const cu = $('hv-no').value;
   $('hv-no').innerHTML = opt('', 'Tự nhập', cu) + S.debts.map(d => opt(d.id, d.ten, cu)).join('');
   if (document.activeElement !== $('mt-tien')) $('mt-tien').value = Number(S.settings.muc_tieu_tich_luy) ? nhom(S.settings.muc_tieu_tich_luy) : '';
@@ -553,8 +768,12 @@ function veHoaVon() {
 
 function veCaiDat() {
   $('cd-quy').innerHTML = S.funds.map(f => `<div class="muc"><div class="hang"><span class="ten"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</span><span class="so">${f.hanMuc ? tien(f.hanMuc) : 'Chưa đặt'}</span></div>
-    <div class="mo">Hạn mức tháng${f.ungSan ? '. Ứng sẵn ' + tien(f.ungSan) : ''}</div>${nutMuc('fund', f)}</div>`).join('') || '<div class="trong">Chưa có quỹ nào.</div>';
+    <div class="mo">${laMucThu(f) ? 'Hạng mục thu nhập, đã hiện ở phần Thu nhập' : laQuyGom(f) ? 'Quỹ tích lũy, mức gom mỗi tháng' : 'Hạn mức tháng'}${f.ungSan ? '. Ứng sẵn ' + tien(f.ungSan) : ''}</div>${nutMuc('fund', f)}</div>`).join('') || '<div class="trong">Chưa có quỹ nào.</div>';
   if (!$('f-cd').contains(document.activeElement)) { $('cd-tt').value = donVi(); $('cd-ck').value = ngayCK(); }
+  if (!$('f-thu').contains(document.activeElement)) { const o = n => n ? nhom(n) : ''; $('th-luong').value = o(keHoach(true)); $('th-khac').value = o(keHoach(false)); $('th-nguon').value = nguonKhac().join(', '); }
+  $('the-khoa').hidden = $('nut-khoa').hidden = !K;
+  $('cd-khoa').value = C.khoaSau; $('cd-lk').value = lienKet();
+  $('kn-key').placeholder = K ? 'Đã đăng nhập, chỉ nhập khi đổi mã' : '';
 }
 function veTT() {
   const luc = S.lastSync ? new Date(S.lastSync) : null, gio = luc ? p2(luc.getHours()) + ':' + p2(luc.getMinutes()) : '', cho = S.ops.length;
@@ -584,7 +803,7 @@ function suaGiaoDich(id) {
   $('f-gd').scrollIntoView({ block: 'start' });
 }
 document.getElementsByName('loai').forEach(r => r.onchange = () => veTinhChat());
-$('gd-tc').onchange = () => { $('gd-giaithich').textContent = GIAI_THICH[$('gd-tc').value]; veChonQuy(); };
+$('gd-tc').onchange = () => { $('gd-giaithich').textContent = GIAI_THICH[tenTC(loaiDangChon(), $('gd-tc').value)]; veChonQuy(); };
 $('gd-ngay').oninput = e => {
   suaNgay = true;
   const el = e.target, s = el.value;
@@ -596,15 +815,17 @@ $('gd-ngay').oninput = e => {
 };
 $('gd-lich').onchange = e => { if (e.target.value) { suaNgay = true; $('gd-ngay').value = vn(e.target.value); } };
 $('gd-lich').onclick = e => { try { e.target.showPicker(); } catch {} };
+$('gd-quy').addEventListener('change', veSoDuChon);
 $('gd-huy').onclick = () => { moiGD(); veChonQuy(''); };
 $('f-gd').onsubmit = e => {
   e.preventDefault();
   if (!suaNgay) datNgay(homNay());
-  const ngay = toIso($('gd-ngay').value), st = soTien($('gd-tien').value), tc = $('gd-tc').value, quy = document.querySelector('[name=quy]:checked')?.value;
+  const ngay = toIso($('gd-ngay').value), st = soTien($('gd-tien').value), tc = $('gd-tc').value, quy = document.querySelector('[name=quy]:checked')?.value, d0 = loaiDangChon();
   if (!baoLoi($('gd-loi'), !st ? 'Nhập số tiền lớn hơn 0.' : !ngay ? 'Ngày chưa đúng. Nhập theo dạng dd/mm/yyyy.'
-    : tc === TRA && !quy ? 'Chọn khoản nợ được trả.' : tc === GOM && !quy ? 'Chọn quỹ để gom tiền vào.' : quy == null ? 'Chọn quỹ, hoặc chọn "Không gắn quỹ".' : '')) return;
+    : tc === TRA && !quy ? 'Chọn khoản nợ được trả.' : d0 === 'Chuyển quỹ' && !quy ? 'Chọn quỹ nhận tiền.' : d0 === 'Thu' && !quy ? 'Chọn nguồn thu nhập.' : quy == null ? 'Chọn quỹ, hoặc chọn "Không gắn quỹ".' : '')) return;
   const sua = suaGD, d = { id: sua || uuid(), ngay: vn(ngay), loai: document.querySelector('[name=loai]:checked').value, quy, tinhChat: tc, soTien: st, ghiChu: $('gd-ghichu').value.trim() };
   moiGD(); lam(sua ? 'update_tx' : 'add_tx', d); toast(sua ? 'Đã lưu thay đổi.' : 'Đã lưu giao dịch.');
+  if (!sua && d0 === 'Thu' && quyChi().length && soDu(denNay()).chua > 0) moPhanBo(); // tiền vừa vào: mời phân bổ ngay
 };
 
 /* ---------- Hộp thoại quỹ và nợ ---------- */
@@ -614,6 +835,7 @@ function moQuy(id) {
   const f = S.funds.find(x => x.id === id); suaMuc = f ? f.id : null;
   $('f-quy').querySelector('h2').textContent = f ? 'Sửa quỹ' : 'Thêm quỹ';
   $('q-ten').value = f?.ten || ''; $('q-hm').value = f?.hanMuc ? nhom(f.hanMuc) : ''; $('q-us').value = f?.ungSan ? nhom(f.ungSan) : '';
+  $('q-gom').checked = f ? laQuyGom(f) : false;
   const m = f ? f.mau : MAU[S.funds.length % MAU.length];
   document.getElementsByName('mau').forEach(r => r.checked = r.value.toLowerCase() === String(m).toLowerCase());
   baoLoi($('f-quy').querySelector('.loi')); $('d-quy').showModal();
@@ -629,7 +851,9 @@ $('f-quy').onsubmit = e => {
   e.preventDefault(); const ten = $('q-ten').value.trim();
   if (!baoLoi(e.target.querySelector('.loi'), !ten ? 'Nhập tên quỹ.' : trung(S.funds, ten) ? 'Đã có quỹ mang tên này.' : '')) return;
   const cu = S.funds.find(x => x.id === suaMuc);
-  lam('save_fund', { id: suaMuc || uuid(), ten, hanMuc: soTien($('q-hm').value), ungSan: soTien($('q-us').value), mau: document.querySelector('[name=mau]:checked')?.value || cu?.mau || MAU[0] });
+  const id = suaMuc || uuid(), gom = $('q-gom').checked, gomCu = cu ? laQuyGom(cu) : false;
+  lam('save_fund', { id, ten, hanMuc: soTien($('q-hm').value), ungSan: soTien($('q-us').value), mau: document.querySelector('[name=mau]:checked')?.value || cu?.mau || MAU[0] });
+  if (gom !== gomCu) lam('save_setting', { key: 'loai_quy_' + id, value: gom ? 'tich_luy' : 'chi_tieu' });
   $('d-quy').close(); toast('Đã lưu quỹ.');
 };
 $('f-no').onsubmit = e => {
@@ -661,6 +885,9 @@ document.addEventListener('click', async e => {
   if (act === 'fund') moQuy(id);
   else if (act === 'debt') moNo(id);
   else if (act === 'tx') suaGiaoDich(id);
+  else if (act === 'pb') moPhanBo();
+  else if (act === 'thang') { const m = +id, bo = !caNam && locK % 12 === m; caNam = bo; locK = Math.floor(locK / 12) * 12 + m; veTongQuan(); }
+  else if (act === 'thu') { moiGD(); $('loai-thu').checked = true; veTinhChat(undefined, 'Lương'); location.hash = 'ghi-chep'; }
   else if (act === 'them') { soDong += 50; veLichSu(); }
   else if (act === 'daxem') { S.tuChoi = []; luu(); veTT(); }
   else if (xuat[act]) xuat[act]();
@@ -684,21 +911,92 @@ $('loc-thang').onchange = e => { const m = +e.target.value; caNam = !m; locK = M
 $('loc-nam').onchange = e => { locK = +e.target.value * 12 + locK % 12; veTongQuan(); };
 $('ky-truoc').onclick = () => { locK -= caNam ? 12 : 1; veTongQuan(); };
 $('ky-sau').onclick = () => { locK += caNam ? 12 : 1; veTongQuan(); };
-['ls-tim', 'ls-thang', 'ls-quy'].forEach(i => $(i).oninput = () => { soDong = 50; veLichSu(); });
+['ls-tim', 'ls-thang', 'ls-loai', 'ls-quy'].forEach(i => $(i).oninput = () => { soDong = 50; veLichSu(); });
 ['hv-phi', 'hv-lai', 'hv-tien'].forEach(i => $(i).addEventListener('input', () => setTimeout(veHoaVon)));
 $('hv-no').onchange = e => { const d = S.debts.find(x => x.id === e.target.value); if (d) { $('hv-phi').value = phanTram(d.phiPhat); $('hv-lai').value = phanTram(d.laiSuat); } veHoaVon(); };
 $('f-mt').onsubmit = e => { e.preventDefault(); document.activeElement.blur(); lam('save_setting', { key: 'muc_tieu_tich_luy', value: soTien($('mt-tien').value) }); toast('Đã lưu mục tiêu.'); };
 $('cd-ck').innerHTML = Array.from({ length: 28 }, (_, i) => opt(i + 1, 'Ngày ' + (i + 1))).join('');
+$('f-thu').onsubmit = e => {
+  e.preventDefault(); const ng = $('th-nguon').value, l = soTien($('th-luong').value), k = soTien($('th-khac').value);
+  document.activeElement.blur();
+  if (l !== keHoach(true)) lam('save_setting', { key: 'ke_hoach_luong', value: l });
+  if (k !== keHoach(false)) lam('save_setting', { key: 'ke_hoach_thu_khac', value: k });
+  if (ng.trim() !== nguonKhac().join(', ')) lam('save_setting', { key: 'nguon_thu_khac', value: ng.trim() || 'Khác' });
+  toast('Đã lưu thu nhập.');
+};
 $('f-cd').onsubmit = e => {
   e.preventDefault(); const tt = $('cd-tt').value.trim() || 'VNĐ', ck = +$('cd-ck').value;
   if (tt !== donVi()) lam('save_setting', { key: 'don_vi_tien_te', value: tt });
   if (ck !== ngayCK()) { lam('save_setting', { key: 'ngay_bat_dau_chu_ky', value: ck }); locK = kyCua(homNay()); ve(); }
   toast('Đã lưu cấu hình.');
 };
-$('f-kn').onsubmit = e => {
-  e.preventDefault(); const url = $('kn-url').value.trim(), key = $('kn-key').value.trim();
-  if (!baoLoi($('kn-loi'), !/^https:\/\/script\.google\.com\/.+\/exec$/.test(url) ? 'URL phải bắt đầu bằng https://script.google.com/ và kết thúc bằng /exec.' : !key ? 'Nhập mã SYNC_KEY.' : '')) return;
-  C = { url, key }; ghi(K_CFG, C); dongBo(true);
+const loiURL = u => /^https:\/\/script\.google\.com\/.+\/exec$/.test(u) ? '' : 'URL phải bắt đầu bằng https://script.google.com/ và kết thúc bằng /exec.';
+$('f-kn').onsubmit = async e => {
+  e.preventDefault(); const url = $('kn-url').value.trim(), key = $('kn-key').value || C.key || '';
+  if (!baoLoi($('kn-loi'), loiURL(url) || (!key ? 'Nhập mã SYNC_KEY.' : ''))) return;
+  const truoc = { ...C }; C.url = url; C.key = key;
+  if (await dongBo(true)) { $('kn-key').value = ''; ganLienKet(); }
+  else if (K) C = truoc;
+};
+
+/* ---------- Đăng nhập, khóa, đăng xuất ---------- */
+// URL Web App nằm trong địa chỉ trang (?kn=...), nên dấu trang, biểu tượng màn hình chính và liên kết gửi sang máy khác đều có sẵn.
+const goc = location.origin + location.pathname;
+const lienKet = () => C.url ? goc + '?kn=' + btoa(C.url).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : goc;
+const urlTuDiaChi = () => { try { const u = atob(new URLSearchParams(location.search).get('kn').replace(/-/g, '+').replace(/_/g, '/')); return loiURL(u) ? '' : u; } catch { return ''; } };
+function ganLienKet() {
+  try { if (C.url) history.replaceState(null, '', lienKet() + location.hash); } catch {}
+  ghimManHinh();
+}
+let hoatDong = Date.now();
+function vaoApp() {
+  document.body.classList.remove('khoa'); hoatDong = Date.now();
+  $('kn-url').value = C.url; $('k-ma').value = '';
+  locK = kyCua(homNay()); veTinhChat(); moiGD(); ve(); chuyenTab(); ganLienKet();
+}
+async function khoaLai() {
+  if (!K) return;
+  document.body.classList.add('khoa'); document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  await hangGhi; location.reload(); // tải lại để xóa sạch dữ liệu khỏi bộ nhớ trang
+}
+const quaHan = () => K && Date.now() - hoatDong > C.khoaSau * 60000;
+['pointerdown', 'keydown', 'scroll'].forEach(x => addEventListener(x, () => { if (!quaHan()) hoatDong = Date.now(); }, { passive: true, capture: true }));
+setInterval(() => { if (quaHan()) khoaLai(); }, 5000);
+$('nut-khoa').onclick = khoaLai;
+$('cd-khoa').onchange = e => { C.khoaSau = +e.target.value; ghiCauHinh(); toast('Đã lưu thời gian tự khóa.'); };
+$('nut-lk').onclick = async () => {
+  try { await navigator.clipboard.writeText(lienKet()); toast('Đã sao chép liên kết.'); } catch { $('cd-lk').select(); toast('Hãy sao chép liên kết đang được chọn.'); }
+};
+async function dangXuat(cho, them) {
+  if (!await hoi('Xóa dữ liệu trên thiết bị này?', (cho ? `Có ${cho} thay đổi chưa gửi lên Google Sheets sẽ bị mất. ` : '') + 'Dữ liệu trên Google Sheets vẫn còn nguyên. ' + them, 'Đăng xuất', true)) return;
+  await hangGhi; localStorage.removeItem(K_DATA); localStorage.removeItem(K_CFG); location.reload();
+}
+$('nut-xuat').onclick = () => dangXuat(S.ops.length, 'Lần sau đăng nhập lại, app sẽ tải dữ liệu về.');
+$('k-quen').onclick = () => dangXuat(doc(K_DATA)?.cho, 'Mã đăng nhập chính là SYNC_KEY trong Code.gs, bạn có thể mở Apps Script để xem lại.');
+$('k-tam').onclick = () => { luu(); vaoApp(); };
+$('f-khoa').onsubmit = async e => {
+  e.preventDefault();
+  const ma = $('k-ma').value, goiMa = doc(K_DATA), nut = $('k-nut'), loi = $('k-loi'), daCo = goiMa?.v === 2;
+  const url = daCo ? C.url : $('k-url').value.trim();
+  if (nut.disabled || !baoLoi(loi, daCo ? (ma ? '' : 'Nhập mã đăng nhập.') : loiURL(url) || (ma ? '' : 'Nhập mã đăng nhập.'))) return;
+  nut.disabled = true; nut.textContent = 'Đang đăng nhập';
+  try {
+    if (daCo) {
+      const muoi = tuB64(goiMa.muoi), khoa = await taoKhoa(ma, muoi, goiMa.vong);
+      try { S = await giaiMa(goiMa, khoa); K = { ma, khoa, muoi, vong: goiMa.vong }; } catch {}
+      if (K) { C.key = ma; vaoApp(); dongBo(false); return; }
+      // Không mở được: có thể mã đã được đổi trong Code.gs, hỏi lại Google Sheets
+      C.key = ma;
+      try { await goi({ action: 'get_all' }); }
+      catch (x) { throw new Error(/đúng|kết nối|ngoại tuyến/.test(x.message) ? 'Mã đăng nhập không đúng.' : x.message); }
+      if (goiMa.cho && !await hoi('Mã đăng nhập đã thay đổi', `Thiết bị này còn ${goiMa.cho} thay đổi chưa gửi, chỉ mở được bằng mã cũ. Tiếp tục thì các thay đổi đó sẽ mất.`, 'Tiếp tục', true)) return;
+      S = trong();
+    }
+    C.url = url; C.key = ma;
+    if (!await dongBo(true)) throw new Error(loiDB);
+    vaoApp();
+  } catch (x) { C.key = ''; loiDB = ''; baoLoi(loi, x.message); $('k-ma').select(); }
+  finally { tuDong = true; nut.disabled = false; nut.textContent = 'Đăng nhập'; }
 };
 $('trangthai').onclick = () => location.hash = 'cai-dat';
 
@@ -710,9 +1008,15 @@ function chuyenTab() {
   if (!suaNgay) datNgay(homNay());
 }
 addEventListener('hashchange', chuyenTab);
-addEventListener('online', () => dongBo(false));
-addEventListener('storage', e => { if (e.key === K_DATA && !dangDB) { S = doc(K_DATA, TRONG); ve(); } if (e.key === K_CFG) C = doc(K_CFG, { url: '', key: '' }); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!suaNgay) datNgay(homNay()); dongBo(false); } });
+addEventListener('online', () => { if (!document.body.classList.contains('khoa')) dongBo(false); });
+// App đang mở ở tab khác vừa lưu: nhận dữ liệu mới. Nếu tab kia đăng xuất hoặc đổi mã thì khóa tab này.
+addEventListener('storage', async e => {
+  if (e.key !== K_DATA || document.body.classList.contains('khoa')) return;
+  const g = doc(K_DATA);
+  if (!K && g && g.v !== 2) { S = { ...trong(), ...g }; return ve(); }
+  try { const moi = await giaiMa(g, K.khoa); if (!dangDB) { S = moi; ve(); } } catch { document.body.classList.add('khoa'); location.reload(); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (quaHan()) return khoaLai(); if (document.body.classList.contains('khoa')) return; if (!suaNgay) datNgay(homNay()); dongBo(false); } });
 
 /* ---------- Ghim ra màn hình chính ---------- */
 function icon(n) {
@@ -721,18 +1025,32 @@ function icon(n) {
   [['#FDBA74', 6.2, 13], ['#7DB7F0', 10.6, 10], ['#4ADE80', 15, 6.5]].forEach(([m, x, y]) => { g.fillStyle = m; g.fillRect(x * u, y * u, 2.8 * u, (17.5 - y) * u); });
   return c.toDataURL('image/png');
 }
-if (location.protocol === 'https:' && self === top) {
-  const lien = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.append(l); };
-  const goc = location.origin + location.pathname;
+function ghimManHinh() {
+  if (location.protocol !== 'https:' || self !== top) return;
+  const lien = (rel, href) => { const l = document.querySelector(`link[rel="${rel}"]`) || document.createElement('link'); l.rel = rel; l.href = href; document.head.append(l); };
   lien('apple-touch-icon', icon(180)); lien('icon', icon(64));
   lien('manifest', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
-    name: 'Tài chính cá nhân', short_name: 'Tài chính', lang: 'vi', id: goc, start_url: goc, scope: goc, display: 'standalone', orientation: 'portrait',
+    name: 'Tài chính cá nhân', short_name: 'Tài chính', lang: 'vi', id: goc, start_url: lienKet(), scope: goc, display: 'standalone', orientation: 'portrait',
     background_color: '#1E293B', theme_color: '#1E293B', icons: [192, 512].map(n => ({ src: icon(n), sizes: n + 'x' + n, type: 'image/png', purpose: 'any' }))
   })));
 }
 
-$('kn-url').value = C.url; $('kn-key').value = C.key;
-veTinhChat(); moiGD(); ve(); chuyenTab(); dongBo(false);
+/* ---------- Khởi động ---------- */
+(async () => {
+  let d = doc(K_DATA);
+  const cu = C.key; C.key = '';
+  // Bản cũ từng lưu mã không mã hóa. Xóa mã khỏi máy; nếu mã đó đã đồng bộ được thì dùng để mã hóa dữ liệu.
+  if (cu) ghiCauHinh();
+  if (cu && d?.lastSync) {
+    S = { ...trong(), ...d }; await datKhoa(cu); luu(); await hangGhi;
+    S = trong(); K = null; d = doc(K_DATA);
+  }
+  C.url ||= urlTuDiaChi();
+  if (d && d.v !== 2) { S = { ...trong(), ...d }; return vaoApp(); } // dùng tạm, chưa kết nối
+  $('k-url').value = C.url; $('k-o-url').hidden = !!d; $('k-tam').hidden = !!d; $('k-quen').hidden = !d;
+  $('k-mota').textContent = d ? 'Nhập mã để mở dữ liệu trên thiết bị này.' : C.url ? 'URL đã có sẵn. Nhập mã để kết nối thiết bị này.' : 'Kết nối thiết bị này với Google Sheets của bạn. Chỉ cần làm một lần.';
+  ganLienKet(); if (matchMedia('(pointer:fine)').matches) $('k-ma').focus();
+})();
 }
 </script>
 </body>

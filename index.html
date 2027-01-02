@@ -131,7 +131,7 @@ dialog h2{margin-bottom:14px}
 .mau input:checked{box-shadow:0 0 0 3px var(--navy)}
 body.khoa>header,body.khoa>main,body.khoa>nav{display:none}
 body:not(.khoa)>#khoa{display:none}
-#tq-pb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+#tq-pb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 #tq-pb .ngu{flex:1 1 180px}#tq-pb .vua,#pb-con .vua{--to:26px}
 .nguon{display:grid;gap:12px}
 .cot12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:10px}
@@ -152,13 +152,29 @@ body.khoa{padding-bottom:0;background:var(--navy)}
 .dau-phai{display:flex;align-items:center;gap:6px}
 #nut-khoa{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:#D5DDE8}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px);transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
-@media(max-width:480px){.hai:has(.ngay){grid-template-columns:minmax(0,1fr)}}
+#tq-thieu:not(:empty){border-top:1px solid var(--line);margin-top:14px;padding-top:14px}#ng-o{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
+details{margin-top:4px}summary::marker{content:''}summary{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;color:var(--lam);font-size:14px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'';width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:4px}details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details .kq{margin-bottom:12px}.dich{margin-top:14px}.quy details{margin:0 0 -10px}.quy summary{gap:0 6px}.quy summary .mo{flex:1;padding:0!important;font-weight:400}.quy details[open]{margin:0}.quy details .mo{padding-bottom:6px}
+#tq-the>div{display:contents}
+details.gap{margin:0;padding:0}
+.gap>summary{min-height:60px;padding:0 16px;color:var(--ink);font-size:16px;justify-content:space-between;border-radius:16px}.gap>summary h2{flex:1;font-size:17px}.gap>.form,.gap>.trongthe{padding:4px 16px 18px}
+.gap>summary .bao-xem{background:var(--cam-n);color:#7A3506;border-radius:8px;padding:2px 8px;font-size:13px}
+#gc-chon{grid-template-columns:1fr 1fr;margin-bottom:16px}#gc-chon button{min-height:44px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:600;color:var(--mute)}#gc-chon button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+.tim{display:flex;gap:8px}.tim .o{flex:1}#ls-loc{padding:0 14px;min-height:48px;border-radius:10px}#ls-loc.co{border-color:var(--lam);color:var(--lam)}
+#ls-boloc{display:grid;gap:10px}
+button.gd-dong{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;min-height:56px;padding:0;border:0;background:none;text-align:left}
+.gd-dong .mo{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gd:has(>.gd-dong){display:block;padding:8px 0}.gd-dong+.mo{padding-top:4px}
+@media(max-width:759px){#cd-the,#cd-the>div{gap:10px}#t-ghi-chep[data-xem=ghi] #gc-ls,#t-ghi-chep[data-xem=ls] #f-gd,#ls-boloc:not(.mo-ra){display:none}#t-ghi-chep .dau{display:none}}
+@media(max-width:480px){#gd-o-cq,.hai:has(.ngay){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:345px){.the{padding:16px 12px}.hai{grid-template-columns:minmax(0,1fr)!important}.seg span{font-size:14px}nav a{font-size:12px}nav svg{width:44px;padding:3px 10px}}
 @media(min-width:760px){
+#gc-chon,#ls-loc{display:none}#ls-boloc{grid-template-columns:repeat(3,minmax(0,1fr))}.gap>summary{padding:0 22px}.gap>summary h2{font-size:19px}.gap>.form,.gap>.trongthe{padding:4px 22px 22px}details.gap.the{padding:0}
+#tq-the>div{display:grid;gap:18px;align-content:start}#tq-the .the{order:0!important}
 .kpi{grid-template-columns:repeat(4,minmax(0,1fr))}
 .luoi.cot{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
 #t-ghi-chep .luoi{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
-.the{padding:22px}.timkiem{grid-template-columns:1fr 1fr}.timkiem>:first-child{grid-column:1/-1}}
+.the:not(.gap){padding:22px}}
 @media(prefers-reduced-motion:no-preference){.thanh i{transition:width .3s}}
 </style>
 </head>
@@ -187,16 +203,16 @@ body.khoa{padding-bottom:0;background:var(--navy)}
     <p class="ky" id="ky"></p>
     <div class="kpi" id="kpi"></div>
   </div></div>
-  <div class="wrap"><div class="the" id="tq-pb"></div><div class="luoi cot" style="padding-top:18px">
-    <div class="the"><div class="dau"><h2>Cân đối tháng này</h2></div><div id="tq-thieu"></div>
-      <div id="ng-o" style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px"><label for="ng-them">Nếu mỗi tháng kiếm thêm</label><input class="o" id="ng-them" data-tien inputmode="numeric" autocomplete="off" value="1,000,000"><p class="mo" id="ng-kq" style="margin-top:8px" aria-live="polite"></p></div></div>
-    <div class="the"><div class="dau"><h2 id="tq-thu-ten"></h2></div><div id="tq-thu"></div></div>
-    <div class="the"><div class="dau"><h2>Thực tế so với hạn mức</h2></div><div id="tq-quy"></div></div>
-    <div class="the"><div class="dau"><h2>Dự báo tương lai</h2></div><div id="tq-bao" class="bao"></div></div>
+  <div class="wrap"><div class="luoi cot" id="tq-the" style="padding-top:18px">
+    <div><div class="the" style="order:1"><div class="dau"><h2>Cân đối tháng này</h2></div><div id="tq-pb"></div><div id="tq-thieu"></div></div>
+    <div class="the" style="order:3"><div class="dau"><h2>Thực tế so với hạn mức</h2></div><div id="tq-quy"></div></div></div>
+    <div><div class="the" style="order:2"><div class="dau"><h2 id="tq-thu-ten"></h2></div><div id="tq-thu"></div></div>
+    <div class="the" style="order:4"><div class="dau"><h2>Dự báo tương lai</h2></div><div id="tq-bao" class="bao"></div>
+      <details id="ng-o"><summary>Thử kịch bản kiếm thêm</summary><label for="ng-them">Nếu mỗi tháng kiếm thêm</label><input class="o" id="ng-them" data-tien inputmode="numeric" autocomplete="off" value="1,000,000"><p class="mo" id="ng-kq" style="margin-top:8px" aria-live="polite"></p></details></div></div>
   </div></div>
 </section>
 
-<section id="t-ghi-chep" hidden><div class="wrap"><div class="luoi" style="padding-top:0">
+<section id="t-ghi-chep" data-xem="ghi" hidden><div class="wrap"><div class="seg" id="gc-chon"><button type="button" data-act="xem" data-id="ghi" aria-pressed="true">Ghi mới</button><button type="button" data-act="xem" data-id="ls" aria-pressed="false">Lịch sử</button></div><div class="luoi" style="padding-top:0">
   <form class="the form" id="f-gd" novalidate>
     <h2 id="gd-tieude">Ghi giao dịch</h2>
     <div class="seg" role="radiogroup" aria-label="Loại giao dịch">
@@ -211,19 +227,21 @@ body.khoa{padding-bottom:0;background:var(--navy)}
       <div><label for="gd-tc">Tính chất</label><select class="o" id="gd-tc"></select></div>
     </div>
     <p class="mo" id="gd-giaithich"></p>
-    <fieldset><legend id="gd-nhan">Quỹ / Hạng mục</legend><div class="chips" id="gd-quy"></div><p class="mo" id="gd-sodu" style="margin-top:8px" aria-live="polite"></p></fieldset>
-    <div id="gd-o-den" hidden><label for="gd-den">Sang quỹ</label><select class="o" id="gd-den"></select></div>
+    <fieldset id="gd-o-quy"><legend id="gd-nhan">Quỹ / Hạng mục</legend><div class="chips" id="gd-quy"></div></fieldset>
+    <div class="hai" id="gd-o-cq" hidden><div><label for="gd-tu">Từ quỹ</label><select class="o" id="gd-tu"></select></div><div><label for="gd-den">Sang quỹ</label><select class="o" id="gd-den"></select></div></div>
+    <p class="mo" id="gd-sodu" style="margin-top:-8px" aria-live="polite"></p>
     <div><label for="gd-ghichu">Ghi chú</label><input class="o" id="gd-ghichu" maxlength="300" autocomplete="off"></div>
     <p class="loi" id="gd-loi" role="alert" hidden></p>
     <div class="nuts"><button class="nut" type="button" id="gd-huy" hidden>Hủy sửa</button><button class="nut chinh" id="gd-luu">Lưu giao dịch</button></div>
   </form>
-  <div class="the">
+  <div class="the" id="gc-ls">
     <div class="dau"><h2>Lịch sử</h2></div>
     <div class="timkiem">
-      <input class="o" type="search" id="ls-tim" placeholder="Tìm ghi chú, quỹ, số tiền" aria-label="Tìm kiếm">
+      <div class="tim"><input class="o" type="search" id="ls-tim" placeholder="Tìm ghi chú, quỹ, số tiền" aria-label="Tìm kiếm"><button class="nut" type="button" id="ls-loc" aria-expanded="false" aria-controls="ls-boloc">Lọc</button></div>
+      <div id="ls-boloc">
       <select class="o" id="ls-thang" aria-label="Lọc theo tháng"></select>
       <select class="o" id="ls-loai" aria-label="Lọc theo loại"><option value="">Tất cả loại</option><option value="Thu">Thu nhập</option><option value="Chi">Chi</option><option value="pb">Phân bổ thu nhập</option><option value="gom">Gom tích lũy</option><option value="cq">Chuyển giữa quỹ</option></select>
-      <select class="o" id="ls-quy" aria-label="Lọc theo quỹ"></select>
+      <select class="o" id="ls-quy" aria-label="Lọc theo quỹ"></select></div>
     </div>
     <p class="mo" id="ls-tong" style="margin-bottom:10px"></p>
     <div id="ls"></div>
@@ -231,26 +249,15 @@ body.khoa{padding-bottom:0;background:var(--navy)}
 </div></div></section>
 
 <section id="t-muc-tieu" hidden><div class="wrap"><div class="luoi cot" style="padding-top:0">
-  <div class="luoi" style="padding-top:0">
-    <div class="the"><div class="dau"><h2>Khoản nợ</h2><button class="nho" type="button" data-act="debt">Thêm khoản nợ</button></div><div id="mt-no"></div></div>
-    <div class="the"><div class="dau"><h2>Số dư các quỹ</h2><button class="nho" type="button" data-act="fund">Thêm quỹ</button></div><div id="mt-quy"></div></div>
-  </div>
-  <div class="luoi" style="padding-top:0">
-    <form class="the form" id="f-mt"><h2>Mục tiêu tích lũy</h2>
-      <div><label for="mt-tien">Số tiền muốn đạt trong quỹ chờ</label><input class="o" id="mt-tien" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      <button class="nut chinh">Lưu mục tiêu</button></form>
-    <div class="the form"><h2>Điểm hòa vốn khi trả nợ trước hạn</h2>
-      <div><label for="hv-no">Lấy số liệu từ khoản nợ</label><select class="o" id="hv-no"></select></div>
-      <div class="hai"><div><label for="hv-phi">Phí phạt (%)</label><input class="o" id="hv-phi" inputmode="decimal" autocomplete="off" placeholder="0"></div>
-      <div><label for="hv-lai">Lãi suất (%/năm)</label><input class="o" id="hv-lai" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
-      <div><label for="hv-tien">Số tiền định trả trước (không bắt buộc)</label><input class="o" id="hv-tien" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      <div class="kq" id="hv-kq" aria-live="polite"></div></div>
-  </div>
+  <div class="the"><div class="dau"><h2>Mục tiêu dự án</h2><button class="nho" type="button" data-act="debt">Thêm mục tiêu</button></div><div id="mt-no"></div></div>
+  <form class="the form" id="f-mt"><h2>Mục tiêu tích lũy</h2><div id="mt-td"></div>
+    <div><label for="mt-tien">Số tiền muốn đạt trong quỹ chờ</label><input class="o" id="mt-tien" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    <button class="nut chinh">Lưu mục tiêu</button></form>
 </div></div></section>
 
-<section id="t-cai-dat" hidden><div class="wrap"><div class="luoi cot" style="padding-top:0">
+<section id="t-cai-dat" hidden><div class="wrap"><div class="luoi cot" id="cd-the" style="padding-top:0">
   <div class="luoi" style="padding-top:0">
-    <form class="the form" id="f-kn" novalidate><h2>Đồng bộ Google Sheets</h2>
+    <details class="the gap" id="g-kn"><summary><h2>Đồng bộ Google Sheets</h2><span class="bao-xem" id="kn-xem" hidden>Cần xem</span></summary><form class="form" id="f-kn" novalidate>
       <div><label for="kn-url">URL Google Apps Script Web App</label><input class="o" id="kn-url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"></div>
       <div><label for="kn-key">Mã SYNC_KEY</label><input class="o" id="kn-key" type="password" autocomplete="off"></div>
       <p class="loi" id="kn-loi" role="alert" hidden></p>
@@ -258,30 +265,30 @@ body.khoa{padding-bottom:0;background:var(--navy)}
       <div id="kn-tuchoi"></div>
       <div class="luuy" id="cn-gs" hidden><b>Code.gs đang là bản cũ.</b> App vẫn dùng bình thường, trừ chuyển tiền giữa hai quỹ.<br>Để cập nhật: mở Google Sheets, vào Tiện ích mở rộng &gt; Apps Script, chép lại SYNC_KEY, dán Code.gs mới, điền lại SYNC_KEY và lưu. Sau đó vào Triển khai &gt; Quản lý các tùy chọn triển khai &gt; Chỉnh sửa &gt; Phiên bản mới &gt; Triển khai.</div>
       <button class="nut chinh" id="kn-nut">Đồng bộ ngay</button>
-      <p class="mo">Mỗi thiết bị chỉ cần nhập URL một lần. App tự đồng bộ khi đăng nhập và sau mỗi thay đổi.</p></form>
-    <div class="the form" id="the-khoa" hidden><h2>Đăng nhập và bảo vệ</h2>
+      <p class="mo">Mỗi thiết bị chỉ cần nhập URL một lần. App tự đồng bộ khi đăng nhập và sau mỗi thay đổi.</p></form></details>
+    <details class="the gap" id="the-khoa" hidden><summary><h2>Đăng nhập và bảo vệ</h2></summary><div class="form">
       <div><label for="cd-khoa">Tự khóa khi không dùng</label><select class="o" id="cd-khoa"><option value="1">Sau 1 phút</option><option value="5">Sau 5 phút</option><option value="15">Sau 15 phút</option><option value="30">Sau 30 phút</option></select></div>
       <p class="mo">Dữ liệu trên thiết bị này được mã hóa bằng mã đăng nhập. App không lưu mã.</p>
       <div><label for="cd-lk">Liên kết mở trên thiết bị khác</label><input class="o" id="cd-lk" readonly></div>
       <p class="mo">Liên kết đã có sẵn URL, không chứa mã đăng nhập. Mở trên điện thoại rồi chỉ cần nhập mã.</p>
-      <div class="nuts"><button class="nut chinh" type="button" id="nut-lk">Sao chép liên kết</button><button class="nut" type="button" id="nut-xuat">Đăng xuất</button></div></div>
-    <div class="the"><div class="dau"><h2>Quỹ và hạng mục</h2><button class="nho" type="button" data-act="fund">Thêm quỹ</button></div><div id="cd-quy"></div></div>
+      <div class="nuts"><button class="nut chinh" type="button" id="nut-lk">Sao chép liên kết</button><button class="nut" type="button" id="nut-xuat">Đăng xuất</button></div></div></details>
+    <details class="the gap" id="g-quy"><summary><h2 id="cd-quy-ten">Quỹ và hạng mục</h2></summary><div class="trongthe"><div id="cd-quy"></div><button class="nut" style="width:100%;margin-top:10px" type="button" data-act="fund">Thêm quỹ</button></div></details>
   </div>
   <div class="luoi" style="padding-top:0">
-    <form class="the form" id="f-thu"><h2>Thu nhập</h2>
+    <details class="the gap" id="g-thu"><summary><h2>Thu nhập</h2></summary><form class="form" id="f-thu">
       <div><label for="th-luong">Lương dự kiến mỗi tháng</label><input class="o" id="th-luong" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
       <div><label for="th-khac">Thu nhập khác dự kiến mỗi tháng</label><input class="o" id="th-khac" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
       <div><label for="th-nguon">Các nguồn thu nhập khác</label><input class="o" id="th-nguon" maxlength="200" autocomplete="off"></div>
       <p class="mo">Cách nhau bằng dấu phẩy. Mỗi nguồn là một nút chọn nhanh khi ghi khoản thu.</p>
-      <button class="nut chinh">Lưu thu nhập</button></form>
-    <form class="the form" id="f-cd"><h2>Cấu hình chung</h2>
+      <button class="nut chinh">Lưu thu nhập</button></form></details>
+    <details class="the gap" id="g-cd"><summary><h2>Cấu hình chung</h2></summary><form class="form" id="f-cd">
       <div class="hai"><div><label for="cd-tt">Đơn vị tiền tệ</label><input class="o" id="cd-tt" maxlength="8" autocomplete="off"></div>
       <div><label for="cd-ck">Ngày đầu chu kỳ</label><select class="o" id="cd-ck"></select></div></div>
       <p class="mo">Nếu nhận lương ngày 5, chọn 5 để mỗi kỳ tính từ ngày 5 đến ngày 4 tháng sau.</p>
-      <button class="nut chinh">Lưu cấu hình</button></form>
-    <div class="the form"><h2>Sao lưu</h2><p class="mo">JSON chứa toàn bộ dữ liệu. CSV chứa sổ giao dịch, mở được bằng Excel.</p>
+      <button class="nut chinh">Lưu cấu hình</button></form></details>
+    <details class="the gap" id="g-sl"><summary><h2>Sao lưu</h2></summary><div class="form"><p class="mo">JSON chứa toàn bộ dữ liệu. CSV chứa sổ giao dịch, mở được bằng Excel.</p>
       <div class="nuts"><button class="nut" type="button" data-act="json">Xuất JSON</button><button class="nut" type="button" data-act="csv">Xuất CSV</button><button class="nut" type="button" id="nut-nhap">Nhập JSON</button></div>
-      <input type="file" id="tep-nhap" accept=".json,application/json" hidden aria-label="Chọn file JSON"></div>
+      <input type="file" id="tep-nhap" accept=".json,application/json" hidden aria-label="Chọn file JSON"></div></details>
   </div>
 </div></div></section>
 </main>
@@ -289,7 +296,7 @@ body.khoa{padding-bottom:0;background:var(--navy)}
 <nav aria-label="Điều hướng chính"><div>
   <a href="#tong-quan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Tổng quan</a>
   <a href="#ghi-chep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Ghi chép</a>
-  <a href="#muc-tieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Mục tiêu, nợ</a>
+  <a href="#muc-tieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Mục tiêu</a>
   <a href="#cai-dat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>Cài đặt</a>
 </div></nav>
 
@@ -303,15 +310,19 @@ body.khoa{padding-bottom:0;background:var(--navy)}
   <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut chinh">Lưu quỹ</button></div></form></dialog>
 
 <dialog id="d-no"><form class="form" id="f-no" novalidate><h2></h2>
-  <div><label for="n-ten">Tên khoản nợ</label><input class="o" id="n-ten" maxlength="60" autocomplete="off"></div>
-  <div><label for="n-du">Dư nợ ban đầu</label><input class="o" id="n-du" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
+  <div><label for="n-ten">Tên mục tiêu</label><input class="o" id="n-ten" maxlength="60" autocomplete="off"></div>
+  <div><label for="n-chu">Trả nợ cho dự án nào? (không bắt buộc)</label><input class="o" id="n-chu" maxlength="120" autocomplete="off" placeholder="Ví dụ: Dự án xây nhà"></div>
+  <div><label for="n-du">Số gốc cần trả (dư nợ ban đầu)</label><input class="o" id="n-du" data-tien inputmode="numeric" autocomplete="off" placeholder="0"></div>
   <div class="hai"><div><label for="n-lai">Lãi suất (%/năm)</label><input class="o" id="n-lai" inputmode="decimal" autocomplete="off" placeholder="0"></div>
   <div><label for="n-phi">Phí phạt (%)</label><input class="o" id="n-phi" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+  <div><label for="n-quy">Quỹ dùng để trả lãi</label><select class="o" id="n-quy"></select><p class="mo" style="margin-top:6px">Các khoản Chi phí lấy từ quỹ này được tính là tiền lãi đã trả. Mục tiêu mỗi tháng là hạn mức của quỹ.</p></div>
   <p class="loi" role="alert" hidden></p>
-  <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut chinh">Lưu khoản nợ</button></div></form></dialog>
+  <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut chinh">Lưu mục tiêu</button></div></form></dialog>
 
-<dialog id="d-pb"><form class="form" id="f-pb" novalidate style="gap:12px"><h2 style="margin:0">Phân bổ tiền vào quỹ</h2>
+<dialog id="d-pb"><form class="form" id="f-pb" novalidate style="gap:12px"><h2 style="margin:0;outline:0" tabindex="-1" autofocus>Phân bổ tiền vào quỹ</h2>
   <div class="ngu" id="pb-con" aria-live="polite"></div>
+  <div><div class="ngay"><label for="pb-ngay">Ngày phân bổ</label><input class="o" id="pb-ngay" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yyyy" maxlength="10">
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><input type="date" id="pb-lich" aria-label="Chọn ngày trên lịch" tabindex="-1"></div></div><p class="mo" id="pb-ky" style="margin-top:6px" aria-live="polite"></p></div>
   <p class="mo">App đã điền theo hạn mức còn thiếu của từng quỹ, phần dư vào quỹ tích lũy. Bạn sửa lại tùy ý.</p>
   <div id="pb-ds"></div>
   <p class="loi" role="alert" hidden></p>
@@ -324,6 +335,13 @@ body.khoa{padding-bottom:0;background:var(--navy)}
   <p class="mo" id="nhap-kq" aria-live="polite"></p>
   <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut chinh" id="nhap-nut">Khôi phục</button></div></form></dialog>
 
+<dialog id="d-xq"><form class="form" id="f-xq" novalidate><h2 style="margin:0"></h2>
+  <div class="ngu" id="xq-con"></div>
+  <div><label for="xq-den">Chuyển số tiền này sang</label><select class="o" id="xq-den"></select></div>
+  <p class="mo" id="xq-mota"></p>
+  <p class="loi" role="alert" hidden></p>
+  <div class="nuts"><button class="nut" type="button" data-dong>Hủy</button><button class="nut xoa">Chuyển và xóa</button></div></form></dialog>
+
 <dialog id="d-hoi"><h2></h2><p></p><div class="nuts" style="margin-top:18px"><button class="nut" type="button" id="hoi-khong">Hủy</button><button class="nut" type="button" id="hoi-co"></button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -333,7 +351,7 @@ body.khoa{padding-bottom:0;background:var(--navy)}
 const $ = id => document.getElementById(id);
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const GOM = 'Gom tích lũy', TRA = 'Trả nợ gốc thực tế';
-const CHIA = 'Chia quỹ', PB = 'Phân bổ thu nhập', CQ = 'Chuyển giữa quỹ', MUI_TEN = ' → ';
+const CHIA = 'Chia quỹ', PB = 'Phân bổ thu nhập', CQ = 'Chuyển giữa quỹ', MUI_TEN = ' → ', CHUA = 'Chưa phân bổ';
 const TINH_CHAT = { 'Thu': ['Thu nhập'], 'Chi': ['Chi phí', TRA], [CHIA]: [PB, GOM, CQ] };
 const laPB = t => t.tinhChat === PB, laCQ = t => t.tinhChat === CQ;
 // Khoản chuyển giữa hai quỹ nằm trên một dòng, cột quỹ ghi "Quỹ A → Quỹ B"
@@ -361,7 +379,7 @@ const GIAI_THICH = {
   [TRA]: 'Trừ thẳng vào dư nợ gốc và tính vào Tổng Chi. Tiền lấy từ quỹ chờ trước, nếu quỹ chờ còn số dư.'
 };
 const MAU = ['#2F9E6E', '#2563A8', '#D9772B', '#C94F5D', '#7A5CC0', '#1E9AA8', '#B58A1B', '#64748B'];
-const TABS = { 'tong-quan': 'Tổng quan', 'ghi-chep': 'Ghi chép', 'muc-tieu': 'Mục tiêu và nợ', 'cai-dat': 'Cài đặt' };
+const TABS = { 'tong-quan': 'Tổng quan', 'ghi-chep': 'Ghi chép', 'muc-tieu': 'Mục tiêu', 'cai-dat': 'Cài đặt' };
 
 /* ---------- Lưu trữ trên thiết bị ---------- */
 const K_DATA = 'flowrecord_data', K_CFG = 'flowrecord_ketnoi';
@@ -454,15 +472,21 @@ const laChiPhi = t => t.loai === 'Chi' && !laTra(t) && t.tinhChat !== GOM;
 const conNo = (d, ds) => Math.max(0, d.duNo - tong(ds, t => laTra(t) && t.quy === d.ten ? t.soTien : 0));
 // Kỳ bắt đầu dùng phân bổ: kỳ của lần phân bổ đầu tiên, hoặc kỳ hiện tại nếu chưa phân bổ lần nào.
 const kyPB = ds => Math.min(kyCua(homNay()), ...ds.filter(t => t.iso && (laPB(t) || laCQ(t))).map(t => kyCua(t.iso)));
+// Quỹ đã xóa từng có tiền ứng sẵn: giữ lại tên và số ứng sẵn trong Settings để các khoản cũ của quỹ vẫn tính đúng
+const DA_XOA = 'quy_da_xoa_';
+const quyDaXoa = () => Object.entries(S.settings).filter(([k]) => k.startsWith(DA_XOA) && !S.funds.some(f => DA_XOA + f.id === k))
+  .map(([, v]) => { const i = String(v).indexOf('|'); return { ten: String(v).slice(i + 1), ungSan: Number(String(v).slice(0, i)) || 0 }; });
 // Số dư từng quỹ theo thứ tự thời gian. pb: thu nhập đã phân bổ, ung: tiền ứng sẵn, cho: tiền gom đang chờ, am: phần chi vượt.
 // Chi phí trừ vào tiền phân bổ, rồi tiền ứng sẵn, rồi tiền gom của chính quỹ đó.
 // Trả nợ gốc rút từ quỹ đang gom nhiều nhất trước. chua: thu nhập chưa phân bổ, tính từ kỳ bắt đầu.
-function soDu(ds) {
-  const o = {}, q = t => o[t] ??= { pb: 0, cho: 0, ung: 0, am: 0, tra: 0 }, tu = dauKy(kyPB(ds));
+// kyTu: xem trước số dư nếu bắt đầu phân bổ từ một kỳ sớm hơn.
+function soDu(ds, kyTu = Infinity) {
+  const o = {}, q = t => o[t] ??= { pb: 0, cho: 0, ung: 0, am: 0, tra: 0 }, tu = dauKy(Math.min(kyPB(ds), kyTu));
   let chua = 0, daSang = false;
-  S.funds.forEach(f => q(f.ten).ung = f.ungSan);
+  [...quyDaXoa(), ...S.funds].forEach(f => q(f.ten).ung += f.ungSan);
+  const coUng = new Set(Object.keys(o).filter(t => o[t].ung > 0));
   // Chi trước kỳ bắt đầu là chi thẳng từ thu nhập, không để quỹ bị âm oan
-  const sang = () => { daSang = true; S.funds.forEach(f => { if (!f.ungSan) q(f.ten).am = 0; }); };
+  const sang = () => { daSang = true; Object.keys(o).forEach(t => { if (!coUng.has(t)) o[t].am = 0; }); };
   const thuTu = t => laPB(t) || t.tinhChat === GOM ? 0 : laCQ(t) ? 1 : 2, laGom = Object.fromEntries(S.funds.map(f => [f.ten, laQuyGom(f)]));
   ds.filter(t => t.iso && (t.loai === 'Thu' || laPB(t) || laCQ(t) || laTra(t) || t.tinhChat === GOM || laChiPhi(t)))
     .sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : thuTu(a) - thuTu(b))
@@ -473,9 +497,10 @@ function soDu(ds) {
       if (t.loai === 'Thu') { if (tinh) chua += n; }
       else if (laPB(t)) { chua -= n; const x = q(t.quy); rut(x, 'am'); x.pb += n; }
       else if (laCQ(t)) {
-        const [tu, den] = cacQuy(t), a = q(tu), b = q(den), v = n;
+        const [tu, den] = cacQuy(t), a = q(tu), v = n;
         rut(a, 'pb'); rut(a, 'ung'); rut(a, 'cho'); a.am += n;
-        n = v; rut(b, 'am'); b[laGom[den] ? 'cho' : 'pb'] += n;
+        if (den === CHUA) { chua += v; return; } // tiền của quỹ bị xóa quay về phần chưa phân bổ
+        const b = q(den); n = v; rut(b, 'am'); b[laGom[den] ? 'cho' : 'pb'] += n;
       }
       else if (t.tinhChat === GOM) { if (tinh) chua -= n; q(t.quy).cho += n; }
       else if (laTra(t)) { Object.values(o).sort((a, b) => b.cho - a.cho).forEach(x => { const c = x.cho; rut(x, 'cho'); x.tra += c - x.cho; }); if (tinh) chua -= n; }
@@ -483,6 +508,9 @@ function soDu(ds) {
       else { const x = q(t.quy); rut(x, 'pb'); rut(x, 'ung'); rut(x, 'cho'); x.am += n; }
     });
   if (!daSang) sang();
+  // Quỹ không còn trong danh mục: phần còn lại quay về thu nhập chưa phân bổ, không để tiền biến mất
+  const con = new Set(S.funds.map(f => f.ten));
+  Object.keys(o).forEach(t => { if (!con.has(t)) { chua += conQuy(o[t]); delete o[t]; } });
   return { quy: o, chua };
 }
 const conQuy = x => x ? x.pb + x.ung + x.cho - x.am : 0;
@@ -504,10 +532,10 @@ const laQuyGom = f => {
   const gom = tong(g, t => t.tinhChat === GOM ? t.soTien : 0), chi = tong(g, t => laChiPhi(t) ? t.soTien : 0);
   return gom || chi ? gom > chi : /\b(tra goc|tra no|tiet kiem|tich luy)\b/.test(khongDau(f.ten));
 };
-// Số tiền mỗi quỹ còn cần trong kỳ này: cho đủ hạn mức, và bù phần đã chi vượt nếu có.
+// Số tiền mỗi quỹ còn cần trong một kỳ (mặc định là kỳ này): cho đủ hạn mức, và bù phần đã chi vượt nếu có.
 // Quỹ còn tiền ứng sẵn thì không cần thu nhập. Quỹ chi xếp trước, quỹ tích lũy xếp sau.
-function conCan(ds, sd) {
-  const nay = kyCua(homNay()), ky = ds.filter(t => kyCua(t.iso) === nay), q = quyChi(), gom = q.filter(laQuyGom);
+function conCan(ds, sd, nay = kyCua(homNay())) {
+  const ky = ds.filter(t => kyCua(t.iso) === nay), q = quyChi(), gom = q.filter(laQuyGom);
   return [...q.filter(f => !gom.includes(f)), ...gom].map(f => {
     // Tiền nhận từ quỹ khác cũng tính là đã có phần cho quỹ này
     const da = tong(ky, t => (laPB(t) || t.tinhChat === GOM) && t.quy === f.ten || laCQ(t) && cacQuy(t)[1] === f.ten ? t.soTien : 0), x = sd.quy[f.ten];
@@ -516,8 +544,8 @@ function conCan(ds, sd) {
 }
 // Chia số tiền có vào các quỹ theo thứ tự trên, trả về phần còn dư
 function chia(co, ds) { let con = Math.max(0, co); ds.forEach(x => { x.cho = Math.min(con, x.can); con -= x.cho; }); return con; }
-function goiY(co) {
-  const ds = denNay(), q = conCan(ds, soDu(ds)), du = chia(co, q), g = q.find(x => x.gom);
+function goiY(co, ds, sd, ky) {
+  const q = conCan(ds, sd, ky), du = chia(co, q), g = q.find(x => x.gom);
   if (g) g.cho += du;
   return Object.fromEntries(q.map(x => [x.f.id, x.cho]));
 }
@@ -635,19 +663,34 @@ function veTongQuan() {
     const laGom = laQuyGom(f);
     const v = laGom ? g : c, hm = f.hanMuc * he, pt = hm ? v / hm * 100 : 0, vuot = !laGom && hm && v > hm;
     const pbKy = tong(cua, t => laPB(t) || t.tinhChat === GOM ? t.soTien : 0);
-    const chu = !hm ? 'Chưa đặt hạn mức' : laGom ? (v >= hm ? 'Đã gom đủ định mức' : 'Cần gom thêm ' + tien(hm - v))
+    const du = conQuy(sd.quy[f.ten]), coSD = dungPB || f.ungSan || sd.quy[f.ten].cho;
+    const chu = !hm ? 'Số dư quỹ ' + tien(du) : laGom ? (v >= hm ? 'Đã gom đủ định mức' : 'Cần gom thêm ' + tien(hm - v))
       : vuot ? 'Vượt trần ' + tien(v - hm) : 'Còn được chi ' + tien(hm - v);
+    const dongCuoi = !hm && !coSD ? '' : `<span class="mo ${!hm ? du < 0 ? 't-do' : '' : vuot ? 't-do' : 't-xanh'}">${chu}</span>`;
     return `<div class="quy"><div class="hang"><span class="ten"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</span><span class="so${vuot ? ' t-do' : ''}">${hm ? Math.round(pt) + '%' : ''}</span></div>
       <div class="thanh"><i class="${vuot ? 'vuot' : ''}" style="width:${Math.min(100, pt)}%"></i></div>
-      <div class="mo">${laGom ? 'Đã gom' : 'Đã chi'} ${tien(v)}${hm ? ' / ' + tien(hm) : ''}</div><div class="mo ${vuot ? 't-do' : hm ? 't-xanh' : ''}">${chu}</div>${dungPB || f.ungSan ? `<div class="mo">Số dư quỹ <span class="so${conQuy(sd.quy[f.ten]) < 0 ? ' t-do' : ''}">${tien(conQuy(sd.quy[f.ten]))}</span>${pbKy && thu ? `<br>Nhận ${phanTram(Math.round(pbKy / thu * 1000) / 10)}% thu nhập kỳ này` : ''}</div>` : ''}</div>`;
+      <div class="mo">${laGom ? 'Đã gom' : 'Đã chi'} ${tien(v)}${hm ? ' / ' + tien(hm) : ''}</div>${coSD && du < 0 && hm ? `<div class="mo">Số dư quỹ <span class="so t-do">${tien(du)}</span></div>` : ''}${coSD ? chiTietQuy(f, luyKe, sd.quy[f.ten], dungPB, du, pbKy && thu ? phanTram(Math.round(pbKy / thu * 1000) / 10) : 0, dongCuoi) : dongCuoi}</div>`;
   }).join('');
   veThuNhap(all, ds, nam); vePhanBo(); veCanDoi();
   const ngoai = tong(ds, t => laChiPhi(t) ? t.soTien : 0) - trongQuy;
   $('tq-quy').innerHTML = hang ? hang + (ngoai > 0 ? `<p class="mo" style="margin-top:14px">Ngoài ra có ${tien(ngoai)} chi phí chưa gắn với quỹ nào trong danh mục.</p>` : '')
-    : '<div class="trong">Chưa có quỹ nào. Tạo quỹ và đặt hạn mức để theo dõi chi tiêu.<br><button class="nut" type="button" data-act="fund">Thêm quỹ đầu tiên</button></div>';
+    : '<div class="trong">Chưa có quỹ nào. Tạo quỹ và đặt hạn mức để theo dõi chi tiêu.<br><button class="nut" type="button" data-act="denquy">Thêm quỹ trong Cài đặt</button></div>';
   veDuBao(all.filter(t => t.iso && t.iso <= homNay()));
 }
 
+// Phần gập "Chi tiết" của từng quỹ: số dư, tỷ lệ thu nhập nhận được, tiền vào và ra. moCT: các quỹ đang mở, để vẽ lại không bị đóng
+const moCT = new Set();
+function chiTietQuy(f, ds, x, dungPB, du, pt, dongCuoi) {
+  const tuPB = dauKy(kyPB(ds)), cua = ds.filter(t => t.quy === f.ten), t1 = (d, k) => tong(d, t => k(t) ? t.soTien : 0);
+  const dong = [['Ứng sẵn', f.ungSan], ['Đã phân bổ', t1(cua, laPB)], ['Đã gom', t1(cua, t => t.tinhChat === GOM)],
+    ['Nhận từ quỹ khác', t1(ds, t => laCQ(t) && cacQuy(t)[1] === f.ten)], ['Chuyển sang quỹ khác', -t1(ds, t => laCQ(t) && cacQuy(t)[0] === f.ten)],
+    ['Đã chi', -t1(cua, t => laChiPhi(t) && (f.ungSan || !dungPB || t.iso >= tuPB))], ['Đã dùng trả nợ gốc', -x.tra]].filter(d => d[1]);
+  return `<details data-ct="${h(f.id)}"${moCT.has(f.id) ? ' open' : ''}><summary>${dongCuoi}<span>Chi tiết</span></summary><div class="hang mo"><span>Số dư quỹ</span><span class="so${du < 0 ? ' t-do' : ''}">${tien(du)}</span></div>${pt ? `<div class="hang mo"><span>Nhận từ thu nhập kỳ này</span><span class="so">${pt}%</span></div>` : ''}${dong.map(([t, v]) => `<div class="hang mo"><span>${t}</span><span class="so">${tien(v)}</span></div>`).join('')}</details>`;
+}
+$('tq-quy').addEventListener('toggle', e => { const i = e.target.dataset.ct; if (i) moCT[e.target.open ? 'add' : 'delete'](i); }, true);
+
+let moNam; // chưa chạm: máy tính mở sẵn, điện thoại gập
+$('tq-thu').addEventListener('click', e => { if (e.target.closest('summary')) moNam = !$('tq-nam').open; });
 function veThuNhap(all, ds, nam) {
   $('tq-thu-ten').textContent = 'Thu nhập ' + (caNam ? 'năm ' + nam : 'tháng ' + tenKy(locK));
   const thu = ds.filter(t => t.loai === 'Thu'), he = caNam ? 12 : 1, nguon = {};
@@ -657,10 +700,10 @@ function veThuNhap(all, ds, nam) {
   const thang = Array.from({ length: 12 }, (_, i) => { const t = all.filter(t => t.iso && t.loai === 'Thu' && kyCua(t.iso) === nam * 12 + i), l = tong(t, x => laLuong(x) ? x.soTien : 0); return [l, tong(t, x => x.soTien) - l]; });
   const dinh = Math.max(1, ...thang.map(([a, b]) => a + b)), cn = tong(thang, x => x[0] + x[1]);
   $('tq-thu').innerHTML = `<div class="nguon">${dong('Lương', 'm-luong', tong(thu, t => laLuong(t) ? t.soTien : 0), keHoach(true) * he)}<div>${dong('Thu nhập khác', 'm-khac', tong(Object.values(nguon), x => x), keHoach(false) * he)}${ct}</div></div>
-    <div class="hang" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><span class="ten">Cả năm ${nam}</span><span class="so">${tien(cn)}</span></div>
+    <details id="tq-nam"${moNam ?? !hep.matches ? ' open' : ''} style="margin-top:10px"><summary>Xem biểu đồ cả năm</summary><div class="hang"><span class="ten">Cả năm ${nam}</span><span class="so">${tien(cn)}</span></div>
     <div class="mo">Lương ${tien(tong(thang, x => x[0]))}<br>Thu nhập khác ${tien(tong(thang, x => x[1]))}</div>
     <div class="cot12">${thang.map(([a, b], i) => { const nhan = `Tháng ${i + 1}: lương ${tien(a)}, thu nhập khác ${tien(b)}`;
-      return `<button type="button" data-act="thang" data-id="${i}" aria-pressed="${!caNam && locK % 12 === i}" aria-label="${h(nhan)}" title="${h(nhan)}"><span>${b ? `<i class="m-khac" style="height:${b / dinh * 92}%"></i>` : ''}${a ? `<i class="m-luong" style="height:${a / dinh * 92}%"></i>` : ''}</span>${i + 1}</button>`; }).join('')}</div>`;
+      return `<button type="button" data-act="thang" data-id="${i}" aria-pressed="${!caNam && locK % 12 === i}" aria-label="${h(nhan)}" title="${h(nhan)}"><span>${b ? `<i class="m-khac" style="height:${b / dinh * 92}%"></i>` : ''}${a ? `<i class="m-luong" style="height:${a / dinh * 92}%"></i>` : ''}</span>${i + 1}</button>`; }).join('')}</div></details>`;
 }
 function veCanDoi() {
   const ds = denNay(), sd = soDu(ds), q = conCan(ds, sd), nay = kyCua(homNay());
@@ -669,8 +712,8 @@ function veCanDoi() {
   chia(co, q);
   const hut = q.filter(x => x.can > x.cho), d = (t, v) => `<div class="hang mo"><span>${t}</span><span class="so">${tien(v)}</span></div>`;
   $('tq-thieu').innerHTML = !q.some(x => x.f.hanMuc || x.can) ? '<p class="mo">Đặt hạn mức cho các quỹ để biết thu nhập có đủ hay không.</p>'
-    : `<div class="ngu"><span class="mo">${thieu > 0 ? 'Cần kiếm thêm để đủ cho các quỹ' : thieu < 0 ? 'Đủ cho các quỹ, còn dư' : 'Thu nhập vừa đủ cho các quỹ'}</span>${thieu ? `<div class="${thieu > 0 ? 't-do' : 't-xanh'}" style="--to:26px">${vua(Math.abs(thieu))}</div>` : ''}</div>
-    <div style="margin-top:8px">${d('Các quỹ còn cần', can)}${d(sd.chua < 0 ? 'Đã dùng vượt thu nhập' : 'Thu nhập chưa phân bổ', sd.chua)}${cho ? d('Lương chưa nhận', cho) : ''}</div>`
+    : `<div class="ngu"><span class="mo">${thieu > 0 ? 'Cần kiếm thêm để đủ cho các quỹ' : thieu < 0 ? 'Đủ cho các quỹ, còn dư' : 'Thu nhập vừa đủ cho các quỹ'}</span>${thieu ? `<div class="${thieu > 0 ? 't-do' : 't-xanh'}" style="--to:22px">${vua(Math.abs(thieu))}</div>` : ''}</div>
+    <div style="margin-top:8px">${d('Các quỹ còn cần', can)}${cho ? d('Lương chưa nhận', cho) : ''}</div>`
     + (hut.length ? `<p class="luuy" style="margin-top:12px">${hut.map(x => `${h(x.f.ten)} còn thiếu ${tien(x.can - x.cho)}`).join('<br>')}</p>` : '');
   veKiemThem(ds);
 }
@@ -689,14 +732,23 @@ function vePhanBo() {
     : coThu ? '<div><b>Đã phân bổ hết thu nhập</b><p class="mo">Mọi khoản thu đều đã có quỹ hoặc đã chi.</p></div>'
     : `<div><b>Tháng ${tenKy(nay)} chưa có thu nhập</b><p class="mo">Ghi khoản thu để bắt đầu phân bổ vào quỹ.</p></div><button class="nut chinh" type="button" data-act="thu">Ghi thu nhập</button>`;
 }
-let coPB = 0;
-function moPhanBo() {
-  const ds = denNay(), sd = soDu(ds); coPB = sd.chua;
-  if (!quyChi().length) return moQuy();
-  const gy = goiY(coPB);
-  $('pb-ds').innerHTML = quyChi().map(f => `<div class="pb"><div><label class="ten" for="pb-${h(f.id)}"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</label><span class="mo">Đang có ${tien(conQuy(sd.quy[f.ten]))}<br><span data-pt="${h(f.id)}"></span></span></div>
-    <input class="o" id="pb-${h(f.id)}" data-quy="${h(f.id)}" data-tien inputmode="numeric" autocomplete="off" placeholder="0" value="${gy[f.id] ? nhom(gy[f.id]) : ''}"></div>`).join('');
-  baoLoi($('f-pb').querySelector('.loi')); veConPB(); $('d-pb').showModal(); $('d-pb').scrollTop = 0;
+// Tiền chia được trong một kỳ: không lấy thu nhập của các kỳ sau để chia ngược về kỳ trước
+const chiaDuoc = (ds, ky) => Math.min(soDu(ds, ky).chua, soDu(ds.filter(t => t.iso <= cuoiKy(ky)), ky).chua);
+let coPB = 0, pbSua = false;
+// ngay: ngày của khoản thu vừa ghi, để tiền được chia đúng kỳ nhận. Mở từ Tổng quan thì là hôm nay.
+function moPhanBo(ngay = homNay()) {
+  if (!quyChi().length) return denQuy();
+  pbSua = false; $('pb-ngay').value = vn(ngay); $('pb-lich').value = ngay;
+  baoLoi($('f-pb').querySelector('.loi')); vePB(); $('d-pb').showModal(); $('d-pb').scrollTop = 0;
+}
+function vePB() {
+  const ng = toIso($('pb-ngay').value); if (!ng) return;
+  const ky = kyCua(ng), ds = denNay(), sd = soDu(ds, ky), gy = goiY(coPB = chiaDuoc(ds, ky), ds, sd, ky);
+  const cu = pbSua && Object.fromEntries([...$('pb-ds').querySelectorAll('input')].map(x => [x.dataset.quy, soTien(x.value)])); // đã tự sửa thì giữ số của người dùng
+  $('pb-ky').textContent = `Tính vào kỳ ${tenKy(ky)}, từ ${vn(dauKy(ky))} đến ${vn(cuoiKy(ky))}.`;
+  $('pb-ds').innerHTML = quyChi().map(f => { const v = (cu || gy)[f.id]; return `<div class="pb"><div><label class="ten" for="pb-${h(f.id)}"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</label><span class="mo">Đang có ${tien(conQuy(sd.quy[f.ten]))}<br><span data-pt="${h(f.id)}"></span></span></div>
+    <input class="o" id="pb-${h(f.id)}" data-quy="${h(f.id)}" data-tien inputmode="numeric" autocomplete="off" placeholder="0" value="${v ? nhom(v) : ''}"></div>`; }).join('');
+  veConPB();
 }
 const tongPB = () => tong([...$('pb-ds').querySelectorAll('input')], x => soTien(x.value));
 function veConPB() {
@@ -704,12 +756,12 @@ function veConPB() {
   $('pb-ds').querySelectorAll('input').forEach(x => { const n = soTien(x.value); x.closest('.pb').querySelector('[data-pt]').textContent = n && coPB > 0 ? `Nhận ${phanTram(Math.round(n / coPB * 1000) / 10)}%` : ''; });
   $('pb-con').innerHTML = `<span class="mo${c < 0 ? ' t-do' : ''}">${c < 0 ? 'Vượt quá số tiền đang có' : 'Còn lại chưa phân bổ'}</span>${vua(Math.abs(c))}`; }
 $('ng-them').addEventListener('input', () => setTimeout(veKiemThem));
-$('pb-ds').addEventListener('input', () => setTimeout(veConPB));
+$('pb-ds').addEventListener('input', () => { pbSua = true; setTimeout(veConPB); });
 $('f-pb').onsubmit = e => {
-  e.preventDefault(); const t = tongPB();
-  if (!baoLoi(e.target.querySelector('.loi'), !t ? 'Nhập số tiền cho ít nhất một quỹ.' : t > coPB ? 'Tổng phân bổ lớn hơn số tiền đang có. Hãy giảm bớt ở một quỹ.' : '')) return;
+  e.preventDefault(); const t = tongPB(), ng = toIso($('pb-ngay').value);
+  if (!baoLoi(e.target.querySelector('.loi'), !ng ? 'Ngày chưa đúng. Nhập theo dạng dd/mm/yyyy.' : ng > homNay() ? 'Ngày phân bổ không được sau hôm nay.' : !t ? 'Nhập số tiền cho ít nhất một quỹ.' : t > coPB ? 'Tổng phân bổ lớn hơn số tiền đang có. Hãy giảm bớt ở một quỹ.' : '')) return;
   const moi = [...$('pb-ds').querySelectorAll('input')].map(x => [S.funds.find(f => f.id === x.dataset.quy), soTien(x.value)]).filter(([f, n]) => f && n)
-    .map(([f, n]) => ({ id: uuid(), ngay: vn(homNay()), loai: CHIA, quy: f.ten, tinhChat: laQuyGom(f) ? GOM : PB, soTien: n, ghiChu: '' }));
+    .map(([f, n]) => ({ id: uuid(), ngay: vn(ng), loai: CHIA, quy: f.ten, tinhChat: laQuyGom(f) ? GOM : PB, soTien: n, ghiChu: '' }));
   lamNhieu(moi.map(d => ['add_tx', d]));
   $('d-pb').close(); toast('Đã phân bổ vào các quỹ.');
 };
@@ -726,33 +778,37 @@ function veDuBao(ds) {
   let o = '';
   if (S.debts.length) o += moc('Dự kiến hết nợ', no - w, no ? 'Quỹ chờ đã đủ để tất toán' : 'Đã hết nợ', goc ? (goc - no) / goc * 100 : 100, `Đã trả ${tien(goc - no)} / ${tien(goc)} nợ gốc`);
   if (mt) o += moc('Dự kiến đạt mục tiêu tích lũy', mt - w, 'Đã đạt mục tiêu', w / mt * 100, `Quỹ chờ có ${tien(w)} / ${tien(mt)}`);
-  $('tq-bao').innerHTML = (o || '<div class="trong">Thêm khoản nợ hoặc đặt mục tiêu tích lũy để xem thời gian dự kiến.<br><a class="nut" style="text-decoration:none" href="#muc-tieu">Đặt mục tiêu</a></div>')
+  $('tq-bao').innerHTML = (o || '<div class="trong">Thêm mục tiêu trả nợ hoặc tích lũy để xem thời gian dự kiến.<br><a class="nut" style="text-decoration:none" href="#muc-tieu">Đặt mục tiêu</a></div>')
     + `<div class="doi"><div><span class="mo">Quỹ chờ hiện có</span>${vua(w)}</div><div><span class="mo">Gom trung bình/tháng</span>${vua(tb)}</div></div>`
     + (o && tb ? `<p class="mo">${dangChay ? 'Tạm tính theo kỳ hiện tại' : `Tính theo ${n} kỳ đã kết thúc gần nhất`}, chưa gồm lãi vay phát sinh.</p>` : '');
 }
 
 const loaiDangChon = () => document.querySelector('[name=loai]:checked').value;
+const quyDangChon = () => $('gd-tc').value === CQ ? $('gd-tu').value : document.querySelector('[name=quy]:checked')?.value;
 function veChonQuy(chon) {
+  const cq = $('gd-tc').value === CQ; $('gd-o-quy').hidden = cq; $('gd-o-cq').hidden = !cq;
+  if (cq) { veChuyen(chon, chon === '' ? '' : undefined); return veSoDuChon(); }
   const tc = $('gd-tc').value, loai = loaiDangChon(), tra = tc === TRA, thu = loai === 'Thu';
-  const cu = chon ?? document.querySelector('[name=quy]:checked')?.value ?? '';
+  const cu = chon ?? quyDangChon() ?? '';
   const ten = thu ? [['Lương', '#2563A8'], ...nguonKhac().map(x => [x, '#E08A2E'])] : tra ? S.debts.map(x => [x.ten, '#C93F36']) : quyChi().map(x => [x.ten, mauOk(x.mau)]);
   const trongDS = ten.length;
   if (cu && chon != null && !ten.some(x => x[0] === cu)) ten.push([cu, '#94A3B8']);
   if (loai === 'Chi' && !tra) ten.push(['', '']);
-  $('gd-nhan').textContent = thu ? 'Nguồn thu nhập' : tra ? 'Trả cho khoản nợ' : loai === 'Chi' ? 'Chi từ quỹ' : tc === CQ ? 'Từ quỹ' : 'Vào quỹ';
+  $('gd-nhan').textContent = thu ? 'Nguồn thu nhập' : tra ? 'Trả cho khoản nợ' : loai === 'Chi' ? 'Chi từ quỹ' : 'Vào quỹ';
   $('gd-quy').innerHTML = ten.map(([t, m]) => `<label><input type="radio" name="quy" value="${h(t)}"${t === cu ? ' checked' : ''}><span>${m ? `<i style="background:${m}"></i>` : ''}${h(t || 'Không gắn quỹ')}</span></label>`).join('')
-    + (trongDS ? '' : `<button class="nut" type="button" data-act="${tra ? 'debt' : 'fund'}">${tra ? 'Thêm khoản nợ' : 'Thêm quỹ'}</button>`);
-  veDen(); veSoDuChon();
+    + (trongDS ? '' : `<button class="nut" type="button" data-act="${tra ? 'debt' : 'denquy'}">${tra ? 'Thêm mục tiêu trả nợ' : 'Thêm quỹ trong Cài đặt'}</button>`);
+  veSoDuChon();
 }
-function veDen(chon) {
-  const cq = $('gd-tc').value === CQ, tu = document.querySelector('[name=quy]:checked')?.value, cu = chon ?? $('gd-den').value;
-  $('gd-o-den').hidden = !cq; if (!cq) return;
-  const ten = quyChi().map(f => f.ten).filter(x => x !== tu); if (chon && !ten.includes(chon)) ten.push(chon);
-  $('gd-den').innerHTML = opt('', 'Chọn quỹ nhận', cu) + ten.map(x => opt(x, x, cu)).join('');
+// Chuyển giữa quỹ: hai ô chọn, mỗi quỹ kèm số dư. Quỹ đã chọn ở ô "Từ quỹ" không hiện ở ô "Sang quỹ"
+function veChuyen(tu = $('gd-tu').value, den = $('gd-den').value) {
+  const sd = soDu(denNay()).quy, ten = quyChi().map(f => f.ten), nhan = t => sd[t] ? `${t} (${nhom(conQuy(sd[t]))})` : t;
+  const ve = (o, moi, ds, chon) => { if (chon && !ds.includes(chon)) ds.push(chon); $(o).innerHTML = opt('', moi, chon) + ds.map(t => opt(t, nhan(t), chon)).join(''); };
+  if (den === tu) den = '';
+  ve('gd-tu', 'Chọn quỹ chuyển đi', [...ten], tu); ve('gd-den', 'Chọn quỹ nhận', ten.filter(t => t !== tu), den);
 }
 function veSoDuChon() {
-  const ten = document.querySelector('[name=quy]:checked')?.value, f = quyChi().find(x => x.ten === ten); let t = '';
-  if ($('gd-tc').value === CQ && f) t = `Số dư quỹ ${tien(conQuy(soDu(denNay()).quy[ten]))}`;
+  const ten = quyDangChon(), f = quyChi().find(x => x.ten === ten); let t = '';
+  if ($('gd-tc').value === CQ) t = quyChi().length < 2 ? 'Cần ít nhất hai quỹ để chuyển. Thêm quỹ trong Cài đặt' : f ? `Chuyển được tối đa ${tien(Math.max(0, conQuy(soDu(denNay()).quy[ten])))}` : '';
   else if (loaiDangChon() === 'Chi' && $('gd-tc').value !== TRA && f) {
     const ds = denNay(), ky = ds.filter(x => kyCua(x.iso) === kyCua(homNay()) && x.quy === ten && laChiPhi(x));
     t = [(ds.some(x => laPB(x) || laCQ(x)) || f.ungSan) && `Số dư quỹ ${tien(conQuy(soDu(ds).quy[ten]))}`, f.hanMuc && `đã chi kỳ này ${tien(tong(ky, x => x.soTien))} / ${tien(f.hanMuc)}`].filter(Boolean).join(', ');
@@ -766,6 +822,13 @@ function veTinhChat(tc, quy) {
   veChonQuy(quy);
 }
 
+const hep = matchMedia('(max-width:759px)');
+let moGD = null, cuonLS = 0;
+// Hai phần của tab Ghi chép trên điện thoại. Máy tính luôn hiện cả hai
+function xemGC(x, cuon = 0) {
+  $('t-ghi-chep').dataset.xem = x; document.querySelectorAll('#gc-chon button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === x));
+  if (hep.matches) scrollTo(0, cuon);
+}
 function veLichSu() {
   const all = gds(), q = khongDau($('ls-tim').value.trim()), qs = q.replace(/[^\d]/g, '');
   const ky = [...new Set(all.filter(t => t.iso).map(t => kyCua(t.iso)))].sort((a, b) => b - a), ten = [...new Set([...S.funds.map(f => f.ten), ...S.debts.map(d => d.ten), ...all.flatMap(cacQuy)])].filter(Boolean);
@@ -777,41 +840,67 @@ function veLichSu() {
     && (!q || khongDau([t.ghiChu, t.quy, t.tinhChat, t.loai, t.ngay].join(' ')).includes(q) || /^[\d.,\s]+$/.test(q) && qs && String(t.soTien).includes(qs)))
     .sort((a, b) => a.t.iso < b.t.iso ? 1 : a.t.iso > b.t.iso ? -1 : b.i - a.i).map(x => x.t);
   $('ls-tong').textContent = all.length ? `${ds.length} giao dịch. Thu ${tien(tong(ds, t => t.loai === 'Thu' ? t.soTien : 0))}, chi ${tien(tong(ds, t => t.loai === 'Chi' ? t.soTien : 0))}.` : '';
-  $('ls').innerHTML = ds.slice(0, soDong).map(t => `<div class="gd"><span class="ten">${h(t.quy || t.tinhChat)}</span>
-    <span class="so ${t.loai === 'Thu' ? 't-xanh' : t.loai === 'Chi' ? 't-cam' : ''}">${t.loai === 'Thu' ? '+' : t.loai === 'Chi' ? '-' : ''}${tien(t.soTien)}</span>
-    <span class="mo">${t.iso ? vn(t.iso) : '<span class="t-do">Ngày chưa hợp lệ</span>'}, ${h(t.tinhChat)}${t.ghiChu && t.ghiChu !== PB ? '<br>' + h(t.ghiChu) : ''}</span><span></span>
-    <div class="nutgd"><button class="nho" type="button" data-act="ntx" data-id="${h(t.id)}">Nhân bản</button><button class="nho" type="button" data-act="tx" data-id="${h(t.id)}">Sửa</button><button class="nho d" type="button" data-act="xtx" data-id="${h(t.id)}">Xóa</button></div></div>`).join('')
+  const soLoc = [fT, fL, fQ].filter(Boolean).length;
+  $('ls-loc').textContent = soLoc ? `Lọc (${soLoc})` : 'Lọc'; $('ls-loc').classList.toggle('co', !!soLoc);
+  // Điện thoại: mỗi khoản là một nút hai dòng, chạm vào mới mở chi tiết. Máy tính: hiện đủ như một bảng
+  $('ls').innerHTML = ds.slice(0, soDong).map(t => { const ngay = t.iso ? vn(t.iso) : '<span class="t-do">Ngày chưa hợp lệ</span>', gc = t.ghiChu && t.ghiChu !== PB ? h(t.ghiChu) : '', mo = !hep.matches || moGD === t.id;
+    const dau = `<span class="ten">${h(t.quy || t.tinhChat)}</span><span class="so ${t.loai === 'Thu' ? 't-xanh' : t.loai === 'Chi' ? 't-cam' : ''}">${t.loai === 'Thu' ? '+' : t.loai === 'Chi' ? '-' : ''}${tien(t.soTien)}</span>`;
+    return `<div class="gd">${hep.matches ? `<button class="gd-dong" type="button" data-act="mogd" data-id="${h(t.id)}" aria-expanded="${mo}">${dau}<span class="mo">${ngay}, ${gc || h(t.tinhChat)}</span></button>${mo && gc ? `<div class="mo">${h(t.tinhChat)}<br>${gc}</div>` : ''}`
+      : `${dau}<span class="mo">${ngay}, ${h(t.tinhChat)}${gc ? '<br>' + gc : ''}</span><span></span>`}${!mo ? '' : `
+    <div class="nutgd"><button class="nho" type="button" data-act="ntx" data-id="${h(t.id)}">Nhân bản</button><button class="nho" type="button" data-act="tx" data-id="${h(t.id)}">Sửa</button><button class="nho d" type="button" data-act="xtx" data-id="${h(t.id)}">Xóa</button></div>`}</div>`; }).join('')
     || `<div class="trong">${all.length ? 'Không có giao dịch nào khớp bộ lọc.' : 'Chưa có giao dịch nào. Khoản đầu tiên bạn lưu sẽ hiện ở đây.'}</div>`;
   if (ds.length > soDong) $('ls').insertAdjacentHTML('beforeend', `<button class="nut" style="width:100%;margin-top:12px" type="button" data-act="them">Xem thêm ${Math.min(50, ds.length - soDong)} giao dịch</button>`);
 }
 
 const nutMuc = (a, x) => `<div class="nutgd"><button class="nho" type="button" data-act="${a}" data-id="${h(x.id)}">Sửa</button><button class="nho d" type="button" data-act="x${a}" data-id="${h(x.id)}">Xóa</button></div>`;
+// Quỹ trả lãi và chú thích của từng mục tiêu nằm trong Settings nên không cần đổi cột trong Google Sheets
+const QUY_LAI = 'quy_lai_', CHU_NO = 'chu_thich_no_';
+const quyLai = d => S.funds.find(f => f.id === S.settings[QUY_LAI + d.id]);
+function mucLai(d, c, ds) {
+  const f = quyLai(d), ky = kyCua(homNay());
+  if (!f) return `<div class="dich"><span class="ten">Trả lãi mỗi tháng</span><p class="mo">Chọn quỹ dùng để trả lãi để theo dõi mục tiêu này.</p><button class="nho" style="margin-left:-10px" type="button" data-act="debt" data-id="${h(d.id)}">Chọn quỹ trả lãi</button></div>`;
+  const tra = ds.filter(t => laChiPhi(t) && t.quy === f.ten), v = tong(tra.filter(t => kyCua(t.iso) === ky), t => t.soTien);
+  const can = f.hanMuc || Math.round(c * d.laiSuat / 1200), du = can && v >= can;
+  return `<div class="dich"><div class="hang"><span class="ten">Trả lãi tháng ${tenKy(ky)}</span><span class="so ${du ? 't-xanh' : ''}">${du ? 'Đã đủ' : can ? Math.floor(v / can * 100) + '%' : ''}</span></div>${can ? `<div class="thanh"><i style="width:${Math.min(100, v / can * 100)}%"></i></div>` : ''}
+    <div class="mo">Đã trả ${tien(v)}${can ? ' / ' + tien(can) : ''}</div><div class="hang mo"><span>Tổng lãi đã trả</span><span class="so">${tien(tong(tra, t => t.soTien))}</span></div>
+    <div class="mo ${du ? 't-xanh' : ''}">${du ? 'Đã trả đủ lãi tháng này. Trả thêm được gốc thì càng tốt.' : can ? `Thêm ${tien(can - v)} nữa là đủ lãi tháng này.` : `Đặt hạn mức cho quỹ ${h(f.ten)} hoặc nhập lãi suất để có mục tiêu mỗi tháng.`}</div></div>`;
+}
+// Mốc gần nhất, mỗi mốc 5% số gốc
+function mocGoc(d, c) {
+  const da = d.duNo - c, m = Math.min(20, Math.floor(da * 20 / d.duNo) + 1), thieu = Math.ceil(d.duNo * m / 20 - da);
+  return m === 20 ? `Chỉ còn ${tien(c)} nữa là trả xong.` : `Thêm ${tien(thieu)} nữa là tới mốc ${m * 5}%.`;
+}
 function veMucTieu() {
   const ds = gds().filter(t => t.iso && t.iso <= homNay());
   const lac = gds().filter(t => laTra(t) && !S.debts.some(d => d.ten === t.quy));
-  $('mt-no').innerHTML = (lac.length ? `<p class="luuy" style="margin-bottom:14px">${lac.length} khoản trả nợ gốc (${tien(tong(lac, t => t.soTien))}) chưa khớp khoản nợ nào nên chưa được trừ. Hãy sửa giao dịch và chọn lại khoản nợ.</p>` : '')
-    + (S.debts.map(d => { const c = conNo(d, ds), pt = d.duNo ? (d.duNo - c) / d.duNo * 100 : 100;
-      return `<div class="muc"><div class="hang"><span class="ten">${h(d.ten)}</span><span class="so t-cam">${tien(c)}</span></div><div class="thanh"><i style="width:${pt}%"></i></div>
-      <div class="mo">Đã trả ${tien(d.duNo - c)} / ${tien(d.duNo)} (${phanTram(pt)}%)</div><div class="mo">Lãi ${phanTram(d.laiSuat)}%/năm, phí trả trước ${phanTram(d.phiPhat)}%</div>${nutMuc('debt', d)}</div>`; }).join('')
-      || '<div class="trong">Chưa có khoản nợ nào.</div>');
-  const sd = soDu(ds).quy, dungPB = ds.some(t => laPB(t) || laCQ(t)), tuPB = dauKy(kyPB(ds)), gq = quyChi().filter(f => dungPB || f.ungSan || sd[f.ten].cho);
-  $('mt-quy').innerHTML = gq.map(f => { const x = sd[f.ten], c = conQuy(x), cua = ds.filter(t => t.quy === f.ten), g = tong(cua, t => t.tinhChat === GOM ? t.soTien : 0), p = tong(cua, t => laPB(t) ? t.soTien : 0), chi = tong(cua, t => laChiPhi(t) && (f.ungSan || !dungPB || t.iso >= tuPB) ? t.soTien : 0), co0 = f.ungSan + g + p, nhan = tong(ds, t => laCQ(t) && cacQuy(t)[1] === f.ten ? t.soTien : 0), di = tong(ds, t => laCQ(t) && cacQuy(t)[0] === f.ten ? t.soTien : 0), tra = x.tra, co = co0 + nhan;
-    return `<div class="muc"><div class="hang"><span class="ten"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</span><span class="so ${c < 0 ? 't-do' : ''}">${tien(c)}</span></div><div class="thanh"><i style="width:${co ? Math.min(100, Math.max(0, c / co * 100)) : 0}%"></i></div>
-    <div class="mo">${[f.ungSan && 'Ứng sẵn ' + tien(f.ungSan), p && 'Đã phân bổ ' + tien(p), g && 'Đã gom ' + tien(g), nhan && 'Nhận từ quỹ khác ' + tien(nhan), di && 'Chuyển sang quỹ khác ' + tien(di), chi && 'Đã chi ' + tien(chi), tra && 'Đã dùng trả nợ gốc ' + tien(tra)].filter(Boolean).join('<br>')}</div>${nutMuc('fund', f)}</div>`; }).join('')
-    || '<div class="trong">Số dư hiện ở đây sau khi bạn phân bổ thu nhập, ứng sẵn hoặc gom tiền vào quỹ.</div>';
-  const cu = $('hv-no').value;
-  $('hv-no').innerHTML = opt('', 'Tự nhập', cu) + S.debts.map(d => opt(d.id, d.ten, cu)).join('');
-  if (document.activeElement !== $('mt-tien')) $('mt-tien').value = Number(S.settings.muc_tieu_tich_luy) ? nhom(S.settings.muc_tieu_tich_luy) : '';
-  veHoaVon();
+  // Đang gõ trong thẻ nợ thì chưa vẽ lại, tránh mất con trỏ khi đồng bộ chạy nền
+  choVeNo = $('mt-no').contains(document.activeElement) && document.activeElement.matches('input');
+  if (!choVeNo) $('mt-no').innerHTML = (lac.length ? `<p class="luuy" style="margin-bottom:14px">${lac.length} khoản trả nợ gốc (${tien(tong(lac, t => t.soTien))}) chưa khớp mục tiêu nào nên chưa được trừ. Hãy sửa giao dịch và chọn lại mục tiêu.</p>` : '')
+    + (S.debts.map(d => { const c = conNo(d, ds), pt = d.duNo ? Math.floor((d.duNo - c) / d.duNo * 1000) / 10 : 100;
+      const chu = S.settings[CHU_NO + d.id];
+      return `<div class="muc"><div class="ten">${h(d.ten)}</div>${chu ? `<div class="mo">Trả nợ: ${h(chu)}</div>` : ''}${c ? mucLai(d, c, ds) : ''}
+      <div class="dich"><div class="hang"><span class="ten">Trả gốc</span><span class="so ${c ? '' : 't-xanh'}">${c ? pt + '%' : 'Đã trả xong'}</span></div><div class="thanh"><i style="width:${c ? pt : 100}%"></i></div>
+      <div class="mo">Đã trả ${tien(d.duNo - c)} / ${tien(d.duNo)}</div>${c ? `<div class="hang mo"><span>Còn phải trả</span><span class="so">${tien(c)}</span></div><div class="mo t-xanh">${mocGoc(d, c)}</div>` : ''}</div>
+      <div class="mo" style="margin-top:10px">Lãi ${phanTram(d.laiSuat)}%/năm, phí trả trước ${phanTram(d.phiPhat)}%</div>
+      ${c ? `<details data-hv="${h(d.id)}"${hv[d.id]?.mo ? ' open' : ''}><summary>Có nên trả trước hạn?</summary>${d.laiSuat ? `<label for="hv-${h(d.id)}">Số tiền định trả trước (không bắt buộc)</label><input class="o" id="hv-${h(d.id)}" data-tien inputmode="numeric" autocomplete="off" placeholder="0" value="${hv[d.id]?.tien ? nhom(hv[d.id].tien) : ''}"><div class="kq" style="margin-top:12px" aria-live="polite">${hoaVon(d)}</div>` : '<p class="mo" style="padding-bottom:10px">Bấm Sửa và nhập lãi suất để tính điểm hòa vốn.</p>'}</details>` : ''}${nutMuc('debt', d)}</div>`; }).join('')
+      || '<div class="trong">Chưa có mục tiêu nào. Thêm một khoản cần trả để theo dõi tiền lãi và tiền gốc.</div>');
+  const mt = Number(S.settings.muc_tieu_tich_luy) || 0, w = quyCho(ds), pm = mt ? Math.min(100, Math.floor(w / mt * 1000) / 10) : 0;
+  $('mt-td').innerHTML = mt ? `<div class="hang"><span class="ten">Quỹ chờ hiện có</span><span class="so${w >= mt ? ' t-xanh' : ''}">${w >= mt ? 'Đã đạt' : pm + '%'}</span></div><div class="thanh"><i style="width:${pm}%"></i></div><div class="mo">${tien(w)} / ${tien(mt)}</div>` : '<p class="mo">Chưa đặt mục tiêu. Nhập số tiền để theo dõi tiến độ.</p>';
+  if (document.activeElement !== $('mt-tien')) $('mt-tien').value = mt ? nhom(mt) : '';
 }
-function veHoaVon() {
-  const phi = soLe($('hv-phi').value), lai = soLe($('hv-lai').value), t = soTien($('hv-tien').value), kq = $('hv-kq');
-  if (isNaN(phi) || isNaN(lai)) return kq.innerHTML = 'Phí phạt và lãi suất phải là số, ví dụ 2,5.';
-  if (!lai) return kq.innerHTML = 'Nhập lãi suất để tính thời gian hòa vốn: (phí phạt / lãi suất) x 12.';
-  const th = phi / lai * 12, c = phanTram(Math.round(th * 10) / 10);
-  kq.innerHTML = `<b>${c} tháng</b>` + (th ? `Trả trước có lợi nếu khoản vay còn kéo dài hơn ${c} tháng. Ngắn hơn thì phí phạt lớn hơn tiền lãi tiết kiệm được.` : 'Không có phí phạt nên trả trước lúc nào cũng có lợi.')
-    + (t ? `<p style="margin-top:8px">Phí phạt ${tien(t * phi / 100)}, lãi tiết kiệm mỗi tháng khoảng ${tien(t * lai / 1200)}.</p>` : '');
+let choVeNo = false;
+const hv = {}; // trạng thái phần gập của từng khoản nợ: { mo, tien }
+function hoaVon(d) {
+  const th = d.phiPhat / d.laiSuat * 12, c = phanTram(Math.round(th * 10) / 10), t = hv[d.id]?.tien || 0;
+  return `<b>${c} tháng</b>` + (th ? `Trả trước có lợi nếu khoản vay còn kéo dài hơn ${c} tháng. Ngắn hơn thì phí phạt lớn hơn tiền lãi tiết kiệm được.` : 'Không có phí phạt nên trả trước lúc nào cũng có lợi.')
+    + (t ? `<p style="margin-top:8px">Phí phạt ${tien(t * d.phiPhat / 100)}, lãi tiết kiệm mỗi tháng khoảng ${tien(t * d.laiSuat / 1200)}.</p>` : '');
 }
+$('mt-no').addEventListener('toggle', e => { const i = e.target.dataset.hv; if (i) (hv[i] ??= {}).mo = e.target.open; }, true);
+$('mt-no').addEventListener('input', e => {
+  const o = e.target.closest('[data-hv]'), d = o && S.debts.find(x => x.id === o.dataset.hv); if (!d) return;
+  (hv[d.id] ??= {}).tien = soTien(e.target.value); o.querySelector('.kq').innerHTML = hoaVon(d);
+});
+$('mt-no').addEventListener('focusout', () => { if (choVeNo) setTimeout(veMucTieu); });
 
 function veCaiDat() {
   $('cd-quy').innerHTML = S.funds.map(f => `<div class="muc"><div class="hang"><span class="ten"><i style="background:${mauOk(f.mau)}"></i>${h(f.ten)}</span><span class="so">${f.hanMuc ? tien(f.hanMuc) : 'Chưa đặt'}</span></div>
@@ -829,13 +918,16 @@ function veTT() {
   $('trangthai').className = c; $('trangthai').firstChild.textContent = t;
   $('kn-tt').textContent = (luc ? `Đồng bộ gần nhất: ${gio} ngày ${vn(iso(luc))}.` : 'Thiết bị này chưa đồng bộ lần nào.') + (cho ? ` Có ${cho} thay đổi chờ gửi.` : '');
   baoLoi($('kn-loi'), loiDB);
+  $('kn-xem').hidden = !(loiDB || S.tuChoi.length || K && S.phienBan === 1);
   $('kn-nut').disabled = dangDB; $('kn-nut').textContent = dangDB ? 'Đang đồng bộ' : 'Đồng bộ ngay';
   $('kn-tuchoi').innerHTML = S.tuChoi.length ? `<div class="luuy"><b>Google Sheets từ chối ${S.tuChoi.length} thay đổi:</b>${S.tuChoi.map(x => `<br>${h(x.moTa)}: ${h(x.loi)}`).join('')}<br><button class="nho" style="padding:0" type="button" data-act="daxem">Đã xem, bỏ thông báo</button></div>` : '';
 }
-function ve() { veTongQuan(); veChonQuy(suaGD ? document.querySelector('[name=quy]:checked')?.value : undefined); veLichSu(); veMucTieu(); veCaiDat(); veTT(); }
+function ve() { veTongQuan(); veChonQuy(suaGD ? quyDangChon() : undefined); veLichSu(); veMucTieu(); veCaiDat(); veTT(); }
 
 /* ---------- Form giao dịch ---------- */
 const datNgay = s => { $('gd-ngay').value = vn(s); $('gd-lich').value = s; };
+let tuLS = false; // form đang mở từ Lịch sử: lưu hoặc hủy xong thì quay lại đúng chỗ
+const veLS = () => { if (tuLS) { tuLS = false; xemGC('ls', cuonLS); } };
 function moiGD() {
   suaGD = null; suaNgay = false;
   $('gd-tieude').textContent = 'Ghi giao dịch'; $('gd-luu').textContent = 'Lưu giao dịch'; $('gd-huy').hidden = true;
@@ -844,11 +936,11 @@ function moiGD() {
 // Sửa: giữ mọi thứ. Nhân bản: điền sẵn như khoản cũ nhưng lấy ngày hôm nay và lưu thành khoản mới.
 function dienForm(id, banSao) {
   const t = S.transactions.find(x => x.id === id); if (!t) return;
-  moiGD();
+  cuonLS = scrollY; xemGC('ghi'); moiGD(); tuLS = true;
   if (!banSao) { suaGD = id; suaNgay = true; $('gd-ngay').value = t.ngay; $('gd-lich').value = toIso(t.ngay); }
   const r = [...document.getElementsByName('loai')].find(x => x.value === t.loai); if (r) r.checked = true;
   const [tu, den] = cacQuy(t);
-  veTinhChat(t.tinhChat, tu); if (den != null) { veDen(den); veSoDuChon(); }
+  veTinhChat(t.tinhChat, tu); if (den != null) veChuyen(tu, den);
   $('gd-tien').value = nhom(t.soTien); $('gd-ghichu').value = t.ghiChu;
   $('gd-tieude').textContent = banSao ? 'Nhân bản giao dịch' : 'Sửa giao dịch'; $('gd-luu').textContent = banSao ? 'Lưu khoản mới' : 'Lưu thay đổi';
   $('gd-huy').textContent = banSao ? 'Hủy' : 'Hủy sửa'; $('gd-huy').hidden = false;
@@ -856,19 +948,24 @@ function dienForm(id, banSao) {
 }
 document.getElementsByName('loai').forEach(r => r.onchange = () => veTinhChat());
 $('gd-tc').onchange = () => { $('gd-giaithich').textContent = GIAI_THICH[$('gd-tc').value]; veChonQuy(); };
-$('gd-ngay').oninput = e => {
-  suaNgay = true;
-  const el = e.target, s = el.value;
-  if (e.inputType !== 'deleteContentBackward' && /^[\d/]*$/.test(s) && el.selectionStart === s.length && !/\/\d\//.test('/' + s)) {
-    const d = s.replace(/\D/g, '').slice(0, 8);
-    el.value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4) : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
-  }
-  $('gd-lich').value = toIso(el.value);
-};
-$('gd-lich').onchange = e => { if (e.target.value) { suaNgay = true; $('gd-ngay').value = vn(e.target.value); } };
-$('gd-lich').onclick = e => { try { e.target.showPicker(); } catch {} };
-$('gd-quy').addEventListener('change', () => { veDen(); veSoDuChon(); });
-$('gd-huy').onclick = () => { moiGD(); veChonQuy(''); };
+// Ô ngày: gõ dd/mm/yyyy (tự thêm dấu /) hoặc chọn trên lịch
+function oNgay(o, lich, khiDoi) {
+  $(o).oninput = e => {
+    const el = e.target, s = el.value;
+    if (e.inputType !== 'deleteContentBackward' && /^[\d/]*$/.test(s) && el.selectionStart === s.length && !/\/\d\//.test('/' + s)) {
+      const d = s.replace(/\D/g, '').slice(0, 8);
+      el.value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4) : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+    }
+    $(lich).value = toIso(el.value); khiDoi();
+  };
+  $(lich).onchange = e => { if (e.target.value) { $(o).value = vn(e.target.value); khiDoi(); } };
+  $(lich).onclick = e => { try { e.target.showPicker(); } catch {} };
+}
+oNgay('gd-ngay', 'gd-lich', () => suaNgay = true);
+oNgay('pb-ngay', 'pb-lich', vePB);
+$('gd-quy').addEventListener('change', veSoDuChon);
+$('gd-tu').onchange = () => { veChuyen(); veSoDuChon(); };
+$('gd-huy').onclick = () => { moiGD(); veChonQuy(''); veLS(); };
 function loiChuyen(tu, den, st) {
   if (!den) return 'Chọn quỹ nhận tiền.';
   if (den === tu) return 'Hai quỹ phải khác nhau.';
@@ -879,12 +976,12 @@ function loiChuyen(tu, den, st) {
 $('f-gd').onsubmit = e => {
   e.preventDefault();
   if (!suaNgay) datNgay(homNay());
-  const ngay = toIso($('gd-ngay').value), st = soTien($('gd-tien').value), tc = $('gd-tc').value, quy = document.querySelector('[name=quy]:checked')?.value, d0 = loaiDangChon();
+  const ngay = toIso($('gd-ngay').value), st = soTien($('gd-tien').value), tc = $('gd-tc').value, quy = quyDangChon(), d0 = loaiDangChon();
   if (!baoLoi($('gd-loi'), !st ? 'Nhập số tiền lớn hơn 0.' : !ngay ? 'Ngày chưa đúng. Nhập theo dạng dd/mm/yyyy.'
     : tc === TRA && !quy ? 'Chọn khoản nợ được trả.' : d0 === CHIA && !quy ? (tc === CQ ? 'Chọn quỹ chuyển đi.' : 'Chọn quỹ nhận tiền.') : tc === CQ ? loiChuyen(quy, $('gd-den').value, st) : d0 === 'Thu' && !quy ? 'Chọn nguồn thu nhập.' : quy == null ? 'Chọn quỹ, hoặc chọn "Không gắn quỹ".' : '')) return;
   const sua = suaGD, d = { id: sua || uuid(), ngay: vn(ngay), loai: d0, quy: tc === CQ ? quy + MUI_TEN + $('gd-den').value : quy, tinhChat: tc, soTien: st, ghiChu: $('gd-ghichu').value.trim() };
-  moiGD(); lam(sua ? 'update_tx' : 'add_tx', d); toast(sua ? 'Đã lưu thay đổi.' : 'Đã lưu giao dịch.');
-  if (!sua && d0 === 'Thu' && quyChi().length && soDu(denNay()).chua > 0) moPhanBo(); // tiền vừa vào: mời phân bổ ngay
+  moiGD(); lam(sua ? 'update_tx' : 'add_tx', d); veLS(); toast(sua ? 'Đã lưu thay đổi.' : 'Đã lưu giao dịch.');
+  if (!sua && d0 === 'Thu' && quyChi().length && ngay <= homNay() && chiaDuoc(denNay(), kyCua(ngay)) > 0) moPhanBo(ngay); // tiền vừa vào: mời phân bổ ngay
 };
 
 /* ---------- Hộp thoại quỹ và nợ ---------- */
@@ -901,14 +998,19 @@ function moQuy(id) {
 }
 function moNo(id) {
   const d = S.debts.find(x => x.id === id); suaMuc = d ? d.id : null;
-  $('f-no').querySelector('h2').textContent = d ? 'Sửa khoản nợ' : 'Thêm khoản nợ';
+  $('f-no').querySelector('h2').textContent = d ? 'Sửa mục tiêu' : 'Thêm mục tiêu trả nợ';
   $('n-ten').value = d?.ten || ''; $('n-du').value = d ? nhom(d.duNo) : ''; $('n-lai').value = d ? phanTram(d.laiSuat) : ''; $('n-phi').value = d ? phanTram(d.phiPhat) : '';
+  $('n-chu').value = d && S.settings[CHU_NO + d.id] || '';
+  // Chưa chọn lần nào thì gợi ý quỹ có chữ "lãi" trong tên
+  const dung = S.debts.filter(x => x !== d).map(quyLai), con = S.funds.filter(f => !dung.includes(f)), cu = d && S.settings[QUY_LAI + d.id];
+  const chon = cu ? quyLai(d) : con.find(f => /(^|[^\p{L}])lãi([^\p{L}]|$)/iu.test(f.ten.normalize('NFC')));
+  $('n-quy').innerHTML = opt('khong', 'Không theo dõi tiền lãi', chon?.id) + con.map(f => opt(f.id, f.ten, chon?.id)).join('');
   baoLoi($('f-no').querySelector('.loi')); $('d-no').showModal();
 }
 const trung = (ds, ten) => ds.some(x => x.id !== suaMuc && khongDau(x.ten) === khongDau(ten));
 $('f-quy').onsubmit = e => {
   e.preventDefault(); const ten = $('q-ten').value.trim();
-  if (!baoLoi(e.target.querySelector('.loi'), !ten ? 'Nhập tên quỹ.' : ten.includes('→') ? 'Tên quỹ không được chứa dấu →.' : trung(S.funds, ten) ? 'Đã có quỹ mang tên này.' : '')) return;
+  if (!baoLoi(e.target.querySelector('.loi'), !ten ? 'Nhập tên quỹ.' : ten.includes('→') ? 'Tên quỹ không được chứa dấu →.' : khongDau(ten) === khongDau(CHUA) ? 'Tên này app đã dùng. Hãy chọn tên khác.' : trung(S.funds, ten) ? 'Đã có quỹ mang tên này.' : '')) return;
   const cu = S.funds.find(x => x.id === suaMuc);
   const id = suaMuc || uuid(), gom = $('q-gom').checked, gomCu = cu ? laQuyGom(cu) : false;
   lam('save_fund', { id, ten, hanMuc: soTien($('q-hm').value), ungSan: soTien($('q-us').value), mau: document.querySelector('[name=mau]:checked')?.value || cu?.mau || MAU[0] });
@@ -917,11 +1019,37 @@ $('f-quy').onsubmit = e => {
 };
 $('f-no').onsubmit = e => {
   e.preventDefault(); const ten = $('n-ten').value.trim(), du = soTien($('n-du').value), lai = soLe($('n-lai').value), phi = soLe($('n-phi').value);
-  if (!baoLoi(e.target.querySelector('.loi'), !ten ? 'Nhập tên khoản nợ.' : trung(S.debts, ten) ? 'Đã có khoản nợ mang tên này.' : !du ? 'Nhập dư nợ ban đầu.' : isNaN(lai) || isNaN(phi) ? 'Lãi suất và phí phạt phải là số, ví dụ 8,5.' : '')) return;
-  lam('save_debt', { id: suaMuc || uuid(), ten, duNo: du, laiSuat: lai, phiPhat: phi });
-  $('d-no').close(); toast('Đã lưu khoản nợ.');
+  if (!baoLoi(e.target.querySelector('.loi'), !ten ? 'Nhập tên mục tiêu.' : trung(S.debts, ten) ? 'Đã có mục tiêu mang tên này.' : !du ? 'Nhập số gốc cần trả.' : isNaN(lai) || isNaN(phi) ? 'Lãi suất và phí phạt phải là số, ví dụ 8,5.' : '')) return;
+  const id = suaMuc || uuid(), dat = (k, v, cu) => { if (v !== cu) lam('save_setting', { key: k + id, value: v }); };
+  lam('save_debt', { id, ten, duNo: du, laiSuat: lai, phiPhat: phi });
+  dat(QUY_LAI, $('n-quy').value, S.settings[QUY_LAI + id] || 'khong'); dat(CHU_NO, $('n-chu').value.trim(), S.settings[CHU_NO + id] || '');
+  $('d-no').close(); toast('Đã lưu mục tiêu.');
 };
 document.querySelectorAll('[data-dong]').forEach(b => b.onclick = () => b.closest('dialog').close());
+
+/* ---------- Xóa quỹ ---------- */
+const soGDQuy = ten => S.transactions.filter(t => cacQuy(t).includes(ten) && !laTra(t)).length;
+function xoaQuy(f, viec = []) {
+  if (f.ungSan) viec.push(['save_setting', { key: DA_XOA + f.id, value: f.ungSan + '|' + f.ten }]);
+  lamNhieu([...viec, ['delete_fund', { id: f.id }]]);
+}
+let quyXoa = null;
+// Quỹ còn tiền: phải chọn nơi nhận trước khi xóa
+function moXoaQuy(f, con) {
+  quyXoa = f.id; const n = soGDQuy(f.ten);
+  $('f-xq').querySelector('h2').textContent = `Xóa quỹ "${f.ten}"?`;
+  $('xq-con').innerHTML = `<span class="mo">Quỹ này còn</span>${vua(con)}`;
+  $('xq-den').innerHTML = opt(CHUA, 'Tiền chưa phân bổ', CHUA) + quyChi().filter(x => x.id !== f.id).map(x => opt(x.ten, 'Quỹ ' + x.ten.replace(/^quỹ\s+/i, ''), CHUA)).join('');
+  $('xq-mota').textContent = n ? `${n} giao dịch liên quan vẫn được giữ trong lịch sử.` : 'Chưa có giao dịch nào liên quan.';
+  baoLoi($('f-xq').querySelector('.loi')); $('d-xq').showModal();
+}
+$('f-xq').onsubmit = e => {
+  e.preventDefault(); const f = S.funds.find(x => x.id === quyXoa); if (!f) return $('d-xq').close();
+  if (!baoLoi(e.target.querySelector('.loi'), K && S.phienBan < 2 ? CAN_CAP_NHAT : '')) return;
+  const con = conQuy(soDu(denNay()).quy[f.ten]), den = $('xq-den').value; // tính lại: dữ liệu có thể vừa đồng bộ
+  xoaQuy(f, con > 0 ? [['add_tx', { id: uuid(), ngay: vn(homNay()), loai: CHIA, quy: f.ten + MUI_TEN + den, tinhChat: CQ, soTien: con, ghiChu: 'Chuyển hết tiền trước khi xóa quỹ' }]] : []);
+  $('d-xq').close(); toast('Đã chuyển tiền và xóa quỹ.');
+};
 
 /* ---------- Xuất dữ liệu ---------- */
 function tai(ten, nd, kieu) {
@@ -995,12 +1123,15 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const { act, id } = b.dataset;
   if (act === 'fund') moQuy(id);
+  else if (act === 'denquy') denQuy();
   else if (act === 'debt') moNo(id);
   else if (act === 'tx') dienForm(id);
   else if (act === 'ntx') dienForm(id, true);
   else if (act === 'pb') moPhanBo();
   else if (act === 'thang') { const m = +id, bo = !caNam && locK % 12 === m; caNam = bo; locK = Math.floor(locK / 12) * 12 + m; veTongQuan(); }
-  else if (act === 'thu') { moiGD(); $('loai-thu').checked = true; veTinhChat(undefined, 'Lương'); location.hash = 'ghi-chep'; }
+  else if (act === 'xem') { tuLS = false; xemGC(id); }
+  else if (act === 'mogd') { moGD = moGD === id ? null : id; veLichSu(); document.querySelector(`#ls [data-act=mogd][data-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); }
+  else if (act === 'thu') { moiGD(); tuLS = false; xemGC('ghi'); $('loai-thu').checked = true; veTinhChat(undefined, 'Lương'); location.hash = 'ghi-chep'; }
   else if (act === 'them') { soDong += 50; veLichSu(); }
   else if (act === 'daxem') { S.tuChoi = []; luu(); veTT(); }
   else if (xuat[act]) xuat[act]();
@@ -1009,8 +1140,9 @@ document.addEventListener('click', async e => {
     if (t && await hoi('Xóa giao dịch này?', `${t.ngay}, ${t.quy || t.tinhChat}, ${tien(t.soTien)}.`, 'Xóa', true)) { if (suaGD === id) moiGD(); lam('delete_tx', { id }); toast('Đã xóa giao dịch.'); }
   } else {
     const quy = act === 'xfund', x = (quy ? S.funds : S.debts).find(y => y.id === id); if (!x) return;
-    const n = S.transactions.filter(t => cacQuy(t).includes(x.ten) && laTra(t) !== quy).length;
-    if (await hoi(`Xóa ${quy ? 'quỹ' : 'khoản nợ'} "${x.ten}"?`, n ? `${n} giao dịch liên quan vẫn được giữ trong lịch sử.` : 'Chưa có giao dịch nào liên quan.', 'Xóa', true)) { lam(quy ? 'delete_fund' : 'delete_debt', { id }); toast('Đã xóa.'); }
+    const c = quy ? conQuy(soDu(denNay()).quy[x.ten]) : 0; if (c > 0) return moXoaQuy(x, c);
+    const n = quy ? soGDQuy(x.ten) : S.transactions.filter(t => t.quy === x.ten && laTra(t)).length;
+    if (await hoi(`Xóa ${quy ? 'quỹ' : 'mục tiêu'} "${x.ten}"?`, n ? `${n} giao dịch liên quan vẫn được giữ trong lịch sử.${c < 0 && S.transactions.some(t => laPB(t) || laCQ(t)) ? ` Phần quỹ đã chi vượt ${tien(-c)} sẽ trừ vào thu nhập chưa phân bổ.` : ''}` : 'Chưa có giao dịch nào liên quan.', 'Xóa', true)) { quy ? xoaQuy(x) : lam('delete_debt', { id }); toast('Đã xóa.'); }
   }
 });
 document.addEventListener('input', e => {
@@ -1024,9 +1156,8 @@ $('loc-thang').onchange = e => { const m = +e.target.value; caNam = !m; locK = M
 $('loc-nam').onchange = e => { locK = +e.target.value * 12 + locK % 12; veTongQuan(); };
 $('ky-truoc').onclick = () => { locK -= caNam ? 12 : 1; veTongQuan(); };
 $('ky-sau').onclick = () => { locK += caNam ? 12 : 1; veTongQuan(); };
+$('ls-loc').onclick = () => $('ls-loc').setAttribute('aria-expanded', $('ls-boloc').classList.toggle('mo-ra'));
 ['ls-tim', 'ls-thang', 'ls-loai', 'ls-quy'].forEach(i => $(i).oninput = () => { soDong = 50; veLichSu(); });
-['hv-phi', 'hv-lai', 'hv-tien'].forEach(i => $(i).addEventListener('input', () => setTimeout(veHoaVon)));
-$('hv-no').onchange = e => { const d = S.debts.find(x => x.id === e.target.value); if (d) { $('hv-phi').value = phanTram(d.phiPhat); $('hv-lai').value = phanTram(d.laiSuat); } veHoaVon(); };
 $('f-mt').onsubmit = e => { e.preventDefault(); document.activeElement.blur(); lam('save_setting', { key: 'muc_tieu_tich_luy', value: soTien($('mt-tien').value) }); toast('Đã lưu mục tiêu.'); };
 $('cd-ck').innerHTML = Array.from({ length: 28 }, (_, i) => opt(i + 1, 'Ngày ' + (i + 1))).join('');
 $('f-thu').onsubmit = e => {
@@ -1111,16 +1242,24 @@ $('f-khoa').onsubmit = async e => {
   } catch (x) { C.key = ''; loiDB = ''; baoLoi(loi, x.message); $('k-ma').select(); }
   finally { tuDong = true; nut.disabled = false; nut.textContent = 'Đăng nhập'; }
 };
-$('trangthai').onclick = () => location.hash = 'cai-dat';
+$('trangthai').onclick = () => { $('g-kn').open = true; location.hash = 'cai-dat'; scrollTo(0, 0); };
 
+// Quỹ chỉ thêm, sửa, xóa trong Cài đặt: các nơi khác dẫn về đó
+let cuonQuy = false;
+function denQuy() { cuonQuy = $('g-quy').open = true; location.hash = 'cai-dat'; }
 function chuyenTab() {
   const t = TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'tong-quan';
   Object.keys(TABS).forEach(x => $('t-' + x).hidden = x !== t);
+  if (t !== 'ghi-chep' && !suaGD) { tuLS = false; xemGC('ghi'); }
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('tieude').textContent = TABS[t]; scrollTo(0, 0);
+  if (cuonQuy) { cuonQuy = false; $('cd-quy-ten').scrollIntoView({ block: 'start' }); }
   if (!suaNgay) datNgay(homNay());
 }
 addEventListener('hashchange', chuyenTab);
+// Máy tính mở sẵn mọi phần, điện thoại gập lại cho đỡ phải cuộn
+function theoMan() { document.querySelectorAll('.gap, #ng-o').forEach(d => d.open = !hep.matches); moNam = undefined; }
+theoMan(); hep.addEventListener('change', () => { theoMan(); if (!document.body.classList.contains('khoa')) ve(); });
 addEventListener('online', () => { if (!document.body.classList.contains('khoa')) dongBo(false); });
 // App đang mở ở tab khác vừa lưu: nhận dữ liệu mới. Nếu tab kia đăng xuất hoặc đổi mã thì khóa tab này.
 addEventListener('storage', async e => {
